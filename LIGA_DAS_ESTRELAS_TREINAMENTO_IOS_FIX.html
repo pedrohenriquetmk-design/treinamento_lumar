@@ -1,0 +1,2680 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claro Multi — Liga de Estrelas | Material + Treinamento + Planos</title>
+
+  <!--
+    Arquivo único (HTML + CSS) pronto para:
+    - abrir no Chrome/Edge e imprimir em PDF (A4)
+    - manter identidade visual "Liga de Estrelas"
+    Obs.: imagens/logos foram representadas como marcações internas (placeholders) para evitar perda de informação textual.
+  -->
+
+  <style>
+    /* =========
+       RESET
+       ========= */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Montserrat", "Poppins", "Segoe UI", Arial, sans-serif;
+      color: #fff;
+      background: #111;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* =========
+       TOKENS VISUAIS (Liga de Estrelas)
+       ========= */
+    :root{
+      --red-1:#b11a1a;
+      --red-2:#cf2323;
+      --red-3:#9e1414;
+      --gold-1:#f6d46b;
+      --gold-2:#caa63a;
+      --white:#ffffff;
+      --black:#0b0b0b;
+      --shadow: 0 12px 30px rgba(0,0,0,.28);
+      --page-w: 210mm;
+      --page-h: 297mm;
+      --pad: 18mm;
+      --radius: 18px;
+    }
+
+    /* =========
+       TIPOGRAFIA (estilo "grit" / títulos fortes)
+       ========= */
+    .kicker{
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 800;
+      font-size: 12px;
+      opacity: .95;
+    }
+    .title{
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: .04em;
+      line-height: 1.06;
+      font-size: 46px;
+      margin: 10px 0 10px;
+      text-shadow: 0 2px 0 rgba(0,0,0,.18);
+    }
+    .subtitle{
+      font-weight: 600;
+      letter-spacing: .02em;
+      opacity: .95;
+      font-size: 18px;
+      margin: 0 0 6px;
+    }
+    .h1{
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: .03em;
+      font-size: 34px;
+      margin: 0 0 12px;
+    }
+    .h2{
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: .03em;
+      font-size: 22px;
+      margin: 0 0 10px;
+    }
+    .h3{
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: .03em;
+      font-size: 16px;
+      margin: 0 0 10px;
+      opacity: .98;
+    }
+    .p{
+      font-size: 14px;
+      line-height: 1.45;
+      opacity: .98;
+      margin: 0 0 10px;
+    }
+    .small{
+      font-size: 12px;
+      line-height: 1.4;
+      opacity: .95;
+    }
+
+    /* =========
+       LAYOUT DE PÁGINA (A4)
+       ========= */
+    .doc{
+      width: min(100%, var(--page-w));
+      margin: 0 auto;
+      padding: 18px 10px 40px;
+    }
+
+    .page{
+      position: relative;
+      width: var(--page-w);
+      min-height: var(--page-h);
+      margin: 18px auto;
+      padding: var(--pad);
+      background: radial-gradient(1200px 600px at 65% 20%, rgba(255,255,255,.08), transparent 60%),
+                  linear-gradient(180deg, var(--red-2) 0%, var(--red-1) 55%, var(--red-3) 100%);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* laterais "Material de uso interno" */
+    .side-tag{
+      position: absolute;
+      left: -6mm;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: left top;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+      opacity: .85;
+    }
+
+    /* topo direito: logo placeholder */
+    .brand{
+      position: absolute;
+      right: 10mm;
+      top: 10mm;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .brand .logo{
+      width: 62px;
+      height: 62px;
+      border: 2px solid rgba(255,255,255,.85);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      letter-spacing: .04em;
+      font-size: 12px;
+      text-transform: uppercase;
+      background: rgba(0,0,0,.06);
+    }
+    .brand .logo span{ opacity: .95; }
+    .brand .tag{
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 800;
+      opacity: .9;
+    }
+
+    /* estrelas douradas (SVG via pseudo elementos) */
+    .stars{
+      position:absolute;
+      left:-20mm;
+      bottom:-18mm;
+      width: 140mm;
+      height: 120mm;
+      opacity: .95;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,.18));
+      pointer-events:none;
+    }
+    .stars.top{
+      left:-18mm;
+      top:-20mm;
+      bottom:auto;
+      transform: rotate(10deg);
+      width: 120mm;
+      height: 90mm;
+      opacity: .6;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .card{
+      background: rgba(0,0,0,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      backdrop-filter: blur(2px);
+    }
+    .list{
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .list li{ margin: 0 0 6px; }
+
+    .pill{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 11px;
+      margin: 0 8px 8px 0;
+    }
+
+    .table{
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.10);
+      font-size: 13px;
+    }
+    .table th, .table td{
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+      vertical-align: top;
+    }
+    .table th{
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 900;
+      font-size: 11px;
+      background: rgba(255,255,255,.08);
+    }
+    .table tr:last-child td{ border-bottom: 0; }
+
+    .sep{ height: 12px; }
+
+    .muted{ opacity:.92; }
+    .note{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255,255,255,.28);
+      background: rgba(0,0,0,.08);
+      font-size: 12px;
+      line-height: 1.45;
+      opacity: .98;
+    }
+
+    /* =========
+       IMPRESSÃO
+       ========= */
+    @page { size: A4; margin: 0; }
+    @media print{
+      body{ background:#fff; }
+      .doc{ padding: 0; }
+      .page{
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        min-height: var(--page-h);
+      }
+    }
+  
+  /* =========
+     MOBILE-FIRST OVERRIDES (study-friendly)
+     ========= */
+  body{
+    background: #0b0b0b;
+  }
+  .doc{
+    width: 100%;
+    max-width: 980px;
+    padding: 10px 10px 24px;
+  }
+  .page.mobile-section{
+    width: 100%;
+    min-height: auto;
+    margin: 12px auto;
+    padding: 18px 16px 18px;
+    border-radius: 18px;
+  }
+  .side-tag{ display:none; }
+  .brand{ right: 14px; top: 14px; }
+  .brand .logo{ width: 54px; height: 54px; }
+  .title{ font-size: 34px; }
+  .h1{ font-size: 26px; }
+  .h2{ font-size: 18px; }
+  .h3{ font-size: 14px; }
+  .p, .list{ font-size: 14px; }
+  .grid{
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .table{
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table th, .table td{ white-space: nowrap; }
+  .note{ font-size: 12px; }
+
+  /* Sticky mobile nav */
+  .mobile-topbar{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(180deg, rgba(11,11,11,.96) 0%, rgba(11,11,11,.82) 100%);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(10px);
+  }
+  .mobile-topbar-inner{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mobile-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.06);
+    font-weight: 900;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+  .mobile-btn{
+    margin-left: auto;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(177,26,26,.35);
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-size: 11px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .mobile-nav{
+    display:none;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 12px 12px;
+  }
+  .mobile-nav.open{ display:block; }
+  .mobile-nav a{
+    display:block;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.05);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: .02em;
+    margin-top: 8px;
+  }
+  .mobile-nav a:active{ transform: scale(.99); }
+
+  /* Desktop keeps the original "A4 card" vibe */
+  @media (min-width: 900px){
+    .doc{ padding: 18px 10px 40px; }
+    .page.mobile-section{
+      width: var(--page-w);
+      min-height: var(--page-h);
+      padding: var(--pad);
+      margin: 18px auto;
+      border-radius: var(--radius);
+    }
+    .side-tag{ display:block; }
+    .grid{ grid-template-columns: 1.2fr 1fr; gap: 18px; }
+    .table{ display: table; overflow: visible; }
+    .table th, .table td{ white-space: normal; }
+    .title{ font-size: 46px; }
+    .h1{ font-size: 34px; }
+    .h2{ font-size: 22px; }
+  }
+
+/* Collapsible lists (mobile-friendly) */
+    details.card{ padding: 12px 14px; }
+    details.card + details.card{ margin-top: 10px; }
+    details.card summary{
+      cursor: pointer;
+      list-style: none;
+      outline: none;
+      font-size: 14px;
+    }
+    details.card summary::-webkit-details-marker{ display:none; }
+    details.card[open] summary{ margin-bottom: 8px; }
+
+
+  /* Grouped sumário (menos itens, mais organizado) */
+  .mobile-group{
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.04);
+    border-radius: 14px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .mobile-group summary{
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .mobile-group summary::-webkit-details-marker{ display:none; }
+  .mobile-group-link{
+    color:#fff;
+    text-decoration:none;
+    font-weight: 900;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    font-size: 12px;
+    flex: 1;
+  }
+  .mobile-group-count{
+    font-size: 11px;
+    opacity: .86;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .mobile-sub{
+    padding: 0 12px 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .mobile-sub a{
+    display:block;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(0,0,0,.14);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: .02em;
+    margin-top: 0;
+  }
+
+
+  /* =========
+     MOBILE FIX PACK (prevents "bugado" layouts on phones)
+     ========= */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  body { margin: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  img, svg, canvas, video { max-width: 100%; height: auto; }
+  .doc { width: 100% !important; max-width: 980px; margin: 0 auto; }
+  .page.mobile-section { max-width: 100% !important; }
+  /* Avoid super-wide blocks forcing horizontal scroll */
+  .card, .box, .note, .badge, .grid, .table { max-width: 100%; }
+  /* Tables: always scroll instead of stretching */
+  .table { width: 100% !important; border-collapse: collapse; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  /* Sticky header stability (iOS) */
+  .mobile-topbar { position: -webkit-sticky; position: sticky; }
+  /* Make <details> consistent */
+  .mobile-group summary { display: flex; }
+  .mobile-group-link { display: inline-block; }
+
+
+  /* =========
+     iOS SAFE MODE (works better in Safari + iPhone viewers)
+     ========= */
+  .mobile-topbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: rgba(11,11,11,.96);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: none;
+  }
+  .mobile-nav{
+    display:none;
+    position: fixed;
+    top: 58px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 12px 18px;
+    background: rgba(11,11,11,.98);
+  }
+  .mobile-nav.open{ display:block; }
+  /* Body needs space for fixed header */
+  body{ padding-top: 64px; }
+  .theme{
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.04);
+    border-radius: 14px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .theme-btn{
+    width: 100%;
+    background: transparent;
+    border: 0;
+    color: #fff;
+    padding: 12px 12px;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .theme-name{
+    flex: 1;
+    font-weight: 900;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+  .theme-count{
+    font-size: 11px;
+    opacity: .86;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .theme-sub{
+    display:none;
+    padding: 0 12px 12px;
+    gap: 8px;
+  }
+  .theme.open .theme-sub{ display:grid; }
+  .nav-item{
+    display:block;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(0,0,0,.14);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: .02em;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="mobile-topbar" role="navigation" aria-label="Navegação do material">
+  <div class="mobile-topbar-inner">
+    <div class="mobile-chip">Liga de Estrelas — Mobile</div>
+    <div class="mobile-btn" id="navToggle">Sumário</div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <details class="mobile-group">  <summary>    <a class="mobile-group-link" href="#sec-01">CAMPANHA CLARO MULTI — LIGA DAS ESTRELAS</a>    <span class="mobile-group-count">4 páginas</span>  </summary>  <div class="mobile-sub"><a href="#sec-01">Claro Multi Liga de Estrelas</a>
+<a href="#sec-02">Propósito Estratégico</a>
+<a href="#sec-03">Reconhecimento</a>
+<a href="#sec-04">Venha ser uma Estrela Claro Multi 2026</a></div></details>
+<details class="mobile-group">  <summary>    <a class="mobile-group-link" href="#sec-05">TREINAMENTO — FUNDAMENTOS E PRODUTO</a>    <span class="mobile-group-count">11 páginas</span>  </summary>  <div class="mobile-sub"><a href="#sec-05">Apostila oficial de treinamento</a>
+<a href="#sec-06">Apresentação, objetivo e como usar esta apostila</a>
+<a href="#sec-07">A realidade do call center ativo (o jogo real)</a>
+<a href="#sec-09">Papel do vendedor Claro (consultor, não tirador de p…</a>
+<a href="#sec-10">Portfólio: o que vendemos e por que o combo vende ma…</a>
+<a href="#sec-11">Claro Fibra (Virtua): vender valor e experiência</a>
+<a href="#sec-12">Virtua + MPlay: estratégia de retenção e ganho</a>
+<a href="#sec-13">Ofertas e posicionamento (PF x PJ) + critérios de ab…</a>
+<a href="#sec-14">Estrutura da ligação: fluxo, cadência e controle</a>
+<a href="#sec-15">Diagnóstico comercial: perguntas, escuta e direciona…</a>
+<a href="#sec-39">Venda base — MPlay (móvel)</a></div></details>
+<details class="mobile-group">  <summary>    <a class="mobile-group-link" href="#sec-16">TÉCNICAS DE VENDAS — SCRIPT, OBJEÇÕES E FECHAMENTO</a>    <span class="mobile-group-count">11 páginas</span>  </summary>  <div class="mobile-sub"><a href="#sec-16">Técnica de vendas (Fundamentos): clareza, ritmo e co…</a>
+<a href="#sec-17">Técnicas avançadas: rapport (conexão) sem enrolação</a>
+<a href="#sec-18">Autoridade: como soar profissional sem ser arrogante</a>
+<a href="#sec-19">Prova social: como usar sem mentir e sem prometer o…</a>
+<a href="#sec-20">Escassez e urgência: como gerar ação sem manipular</a>
+<a href="#sec-21">Ancoragem de valor (a base para derrubar “tá caro”)</a>
+<a href="#sec-22">Fechamento avançado: escolha guiada, confirmação e p…</a>
+<a href="#sec-23">WhatsApp e redes sociais: processo em 5 etapas (conv…</a>
+<a href="#sec-24">Objeções reais: mapa completo + como conduzir sem de…</a>
+<a href="#sec-25">Rotina de alta performance: cadência, follow-up e co…</a>
+<a href="#sec-34">6) Qual das alternativas representa um fechamento co…</a></div></details>
+<details class="mobile-group">  <summary>    <a class="mobile-group-link" href="#sec-26">POLÍTICA COMERCIAL E REMUNERAÇÃO</a>    <span class="mobile-group-count">5 páginas</span>  </summary>  <div class="mobile-sub"><a href="#sec-26">Política comercial — Vendedor (salário, categorias,…</a>
+<a href="#sec-27">Política comercial — Supervisor e BKO (visão de oper…</a>
+<a href="#sec-28">Qualidade, adimplência (D+50) e venda sustentável</a>
+<a href="#sec-29">Capítulo final — Manual de boa conduta e política in…</a>
+<a href="#sec-35">12) Dentro da política comercial, o maior impacto fi…</a></div></details>
+<details class="mobile-group">  <summary>    <a class="mobile-group-link" href="#sec-30">PROCESSO DISCIPLINAR E BOA CONDUTA</a>    <span class="mobile-group-count">3 páginas</span>  </summary>  <div class="mobile-sub"><a href="#sec-30">Manual de boa conduta — horários, pontualidade e pau…</a>
+<a href="#sec-31">Manual de boa conduta — condutas inadequadas, faltas…</a>
+<a href="#sec-32">Manual de boa conduta — orientação, processo discipl…</a></div></details>
+<details class="mobile-group">  <summary>    <a class="mobile-group-link" href="#sec-33">AVALIAÇÃO DO TREINAMENTO</a>    <span class="mobile-group-count">1 páginas</span>  </summary>  <div class="mobile-sub"><a href="#sec-33">Avaliação final do vendedor (sem gabarito)</a></div></details>
+<details class="mobile-group">  <summary>    <a class="mobile-group-link" href="#sec-36">PLANOS E OFERTAS — PF/PJ, TV E TECNOLOGIA</a>    <span class="mobile-group-count">4 páginas</span>  </summary>  <div class="mobile-sub"><a href="#sec-36">Planos e ofertas — Claro (PF / PJ) + Rede GPON x HFC</a>
+<a href="#sec-37">Pessoa Física — Multi (Internet + Móvel)</a>
+<a href="#sec-38">TV / Entretenimento</a>
+<a href="#sec-40">Pessoa Jurídica — Internet empresas</a></div></details>
+<details class="mobile-group">  <summary>    <a class="mobile-group-link" href="#sec-08">OUTROS</a>    <span class="mobile-group-count">2 páginas</span>  </summary>  <div class="mobile-sub"><a href="#sec-08">Mentalidade de alta performance (disciplina e consis…</a>
+<a href="#sec-41">Tecnologia de rede</a></div></details>
+  </div>
+</div>
+
+  <div class="doc">
+
+    <!-- ============ SVG reusable ============ -->
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#ffe8a1"/>
+          <stop offset="0.55" stop-color="#f6d46b"/>
+          <stop offset="1" stop-color="#caa63a"/>
+        </linearGradient>
+        <filter id="grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0.2"/>
+          <feComposite operator="in" in2="SourceGraphic"/>
+          <feComponentTransfer>
+            <feFuncA type="table" tableValues="0 0.35"/>
+          </feComponentTransfer>
+        </filter>
+        <symbol id="star" viewBox="0 0 100 100">
+          <polygon points="50,5 61,38 96,38 67,58 78,92 50,72 22,92 33,58 4,38 39,38"
+                   fill="url(#gold)"/>
+          <polygon points="50,5 61,38 96,38 67,58 78,92 50,72 22,92 33,58 4,38 39,38"
+                   fill="rgba(255,255,255,.12)" filter="url(#grain)"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- =================== CAPA (estilo Liga) =================== -->
+    <section class="page mobile-section" id="sec-01">
+      <div class="side-tag">Material de uso interno</div>
+      <div class="brand">
+        <div class="logo"><span>RNE<br/>MKT</span></div>
+        <div class="tag">Marketing</div>
+      </div>
+
+      <svg class="stars top" viewBox="0 0 600 450" aria-hidden="true">
+        <use href="#star" x="60" y="40" width="180" height="180"/>
+        <use href="#star" x="200" y="150" width="120" height="120"/>
+        <use href="#star" x="320" y="90" width="140" height="140"/>
+      </svg>
+
+      <div style="margin-top: 18mm;">
+        <div class="kicker">RNE Marketing</div>
+        <div class="title">Claro Multi<br/>Liga de Estrelas</div>
+        <div class="subtitle muted">Material consolidado: Campanha + Treinamento + Planos e Ofertas</div>
+        <div class="p muted" style="max-width: 120mm; margin-top: 10px;">
+          Este documento em HTML replica a identidade visual da “Liga de Estrelas” e contém integralmente
+          o conteúdo textual dos materiais internos anexos, sem resumo.
+        </div>
+        <div class="note">
+          <b>Impressão:</b> abra este arquivo no Chrome/Edge → Ctrl+P → “Salvar como PDF” → tamanho A4 (sem margens).
+        </div>
+      </div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="220" width="160" height="160"/>
+        <use href="#star" x="230" y="310" width="120" height="120"/>
+        <use href="#star" x="350" y="240" width="140" height="140"/>
+        <use href="#star" x="470" y="340" width="110" height="110"/>
+        <use href="#star" x="310" y="420" width="90" height="90"/>
+      </svg>
+    </section>
+
+    <!-- =================== CAMPANHA — Liga de Estrelas (conteúdo integral) =================== -->
+    <section class="page mobile-section" id="sec-02">
+      <div class="side-tag">Material de uso interno</div>
+      <div class="brand"><div class="logo"><span>RNE<br/>MKT</span></div><div class="tag">Marketing</div></div>
+      <div class="h1">Propósito Estratégico</div>
+      <div class="p">Impulsionar vendas de Claro Multi por meio de reconhecimento contínuo, competição justa entre canais e fortalecimento da cultura de performance.</div>
+      <div class="sep"></div>
+      <div class="grid">
+        <div class="card">
+          <div class="h2">Canais participantes</div>
+          <div class="p">LP, AA, PAP e Varejo</div>
+          <div class="h2">Estrutura da campanha</div>
+          <ul class="list">
+            <li>Reconhecer as Estrelas:</li>
+            <li>Crescimento</li>
+            <li>Consistência</li>
+            <li>Performance Multi</li>
+          </ul>
+          <div class="sep"></div>
+          <div class="h2">Período da campanha</div>
+          <div class="p">Fevereiro a dezembro/2026</div>
+        </div>
+        <div class="card">
+          <div class="h2">Estrelas em destaque (por canal)</div>
+          <div class="h3">Categorias Mensais</div>
+          <div class="p"><b>⭐ Estrela em Crescimento</b><br/>Maior evolução percentual em Claro Multi</div>
+          <div class="p"><b>⭐ Estrela em Consistência</b><br/>Destaque por 2+ meses consecutivos</div>
+          <div class="p"><b>⭐ Estrela Estratégica Claro Multi</b><br/>Maior venda de Multi completos</div>
+        </div>
+      </div>
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="320" width="160" height="160"/>
+        <use href="#star" x="230" y="410" width="120" height="120"/>
+        <use href="#star" x="350" y="340" width="140" height="140"/>
+        <use href="#star" x="470" y="440" width="110" height="110"/>
+      </svg>
+    </section>
+
+    <section class="page mobile-section" id="sec-03">
+      <div class="side-tag">Material de uso interno</div>
+      <div class="brand"><div class="logo"><span>RNE<br/>MKT</span></div><div class="tag">Marketing</div></div>
+
+      <div class="h1">Reconhecimento</div>
+      <div class="p"><b>Estrela em Crescimento:</b> Troféu</div>
+      <div class="p"><b>Estrela em Consistência:</b> Troféu</div>
+      <div class="p"><b>Estrela Estratégica:</b> Troféu + 1 foquinha de pelúcia</div>
+      <div class="p small">*Imagens meramente ilustrativas</div>
+
+      <div class="sep"></div>
+      <div class="grid">
+        <div class="card">
+          <div class="h2">Destaque Semestral</div>
+          <div class="p">O vendedor mais produtivo da Campanha Multi no primeiro semestre de 2026 receberá um jantar para dois como forma de celebrar seu desempenho excepcional.</div>
+        </div>
+        <div class="card">
+          <div class="h2">Destaque Anual</div>
+          <div class="p">O vendedor mais produtivo da Campanha Multi em 2026 receberá duas diárias com um acompanhante para relaxar e celebrar essa incrível conquista!</div>
+        </div>
+      </div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="80" y="350" width="170" height="170"/>
+        <use href="#star" x="240" y="460" width="110" height="110"/>
+        <use href="#star" x="360" y="380" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <section class="page mobile-section" id="sec-04">
+      <div class="side-tag">Material de uso interno</div>
+      <div class="brand"><div class="logo"><span>RNE<br/>MKT</span></div><div class="tag">Marketing</div></div>
+      <div class="title" style="font-size: 54px; margin-top: 30mm;">Venha ser uma<br/>Estrela<br/>Claro Multi<br/>2026</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="260" width="170" height="170"/>
+        <use href="#star" x="240" y="420" width="110" height="110"/>
+        <use href="#star" x="360" y="340" width="140" height="140"/>
+        <use href="#star" x="480" y="450" width="110" height="110"/>
+      </svg>
+    </section>
+
+    <!-- =================== APOSTILA OFICIAL — Treinamento (conteúdo integral) =================== -->
+
+    <section class="page mobile-section" id="sec-05">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Apostila oficial de treinamento</div>
+      <div class="p"><b>Vendas — Call Center Ativo | Foco em Virtua + MPlay (e Combos)</b></div>
+      <div class="p"><b>Operação:</b> Call Center Ativo<br/>
+        <b>Público:</b> PF e PJ (conforme oferta)<br/>
+        <b>Objetivo:</b> Conversão + Qualidade + Ganho
+      </div>
+
+      <div class="h2">Sumário (Parte 1/3)</div>
+      <ol class="list">
+        <li>Página 1 — Apresentação, objetivo e como usar esta apostila</li>
+        <li>Página 2 — A realidade do call center ativo (o jogo real)</li>
+        <li>Página 3 — Mentalidade de alta performance (disciplina e consistência)</li>
+        <li>Página 4 — Papel do vendedor Claro (consultor, não tirador de pedido)</li>
+        <li>Página 5 — Portfólio (o que vendemos e por que o combo vende mais)</li>
+        <li>Página 6 — Claro Fibra (Virtua): vender valor e experiência</li>
+        <li>Página 7 — Virtua + MPlay: estratégia de retenção e ganho</li>
+        <li>Página 8 — Ofertas e posicionamento (PF x PJ) + critérios de abordagem</li>
+        <li>Página 9 — Estrutura da ligação: fluxo, cadência e controle</li>
+        <li>Página 10 — Diagnóstico comercial: perguntas, escuta e direcionamento</li>
+        <li>Página 11 — Técnica de vendas (Fundamentos): clareza, ritmo e condução</li>
+      </ol>
+
+      <div class="note">Dica: para imprimir em A4, use “Imprimir” no navegador e selecione “Salvar como PDF”.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="100" y="380" width="170" height="170"/>
+        <use href="#star" x="270" y="470" width="110" height="110"/>
+        <use href="#star" x="410" y="400" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 1 -->
+    <section class="page mobile-section" id="sec-06">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Apresentação, objetivo e como usar esta apostila</div>
+      <div class="p"><b>Página 1</b></div>
+
+      <div class="p">Este material foi desenvolvido para treinamento interno de vendedores de call center ativo na operação Claro, com foco em conversão, qualidade e crescimento financeiro. O objetivo não é “decorar frases”, e sim construir domínio de método: entender o cliente, apresentar valor, quebrar objeções e conduzir o fechamento.</div>
+
+      <div class="h2">1.1 — O que esta apostila entrega</div>
+      <ul class="list">
+        <li>Processo completo: abertura → diagnóstico → proposta → ancoragem → fechamento → confirmação.</li>
+        <li>Foco principal: Claro Fibra (Virtua) com agregação de MPlay.</li>
+        <li>Aplicação prática: checklists, perguntas prontas, estrutura de mensagem, e rotinas.</li>
+        <li>Visão de operação: qualidade, adimplência e sustentabilidade da carteira (impacto em ganhos).</li>
+      </ul>
+
+      <div class="h2">1.2 — Como estudar (para resultado rápido)</div>
+      <ol class="list">
+        <li>Leia as páginas 1 a 7 para entender estratégia e produto.</li>
+        <li>Domine as páginas 8 a 11 para executar uma ligação perfeita.</li>
+        <li>Pratique com simulações: 3 ligações “treino” antes de ligar para base real.</li>
+        <li>Volte diariamente na parte de objeções e fechamento (Parte 2/3).</li>
+      </ol>
+
+      <div class="h2">1.3 — O padrão de execução (o mínimo esperado)</div>
+      <div class="p">Você não está aqui para “tentar vender”. Você está aqui para executar um processo. Processo bem executado gera resultado previsível. O ativo exige ritmo, disciplina e controle. Quem executa do mesmo jeito todos os dias cresce mais rápido.</div>
+
+      <div class="note"><b>Uso interno:</b> Este documento define padrão de abordagem. Atalhos e improvisos sem método elevam cancelamento, quebra e perda de desempenho.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="390" width="170" height="170"/>
+        <use href="#star" x="260" y="480" width="110" height="110"/>
+        <use href="#star" x="400" y="410" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 2 -->
+    <section class="page mobile-section" id="sec-07">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">A realidade do call center ativo (o jogo real)</div>
+      <div class="p"><b>Página 2</b></div>
+
+      <div class="p">No ativo, o cliente não pediu a ligação. Ele está vivendo a vida dele. Em poucos segundos, ele decide se te ouve ou te encerra. Por isso, sua abertura e condução precisam ser objetivas, claras e profissionais.</div>
+
+      <div class="h2">2.1 — Principais desafios do ativo</div>
+      <ul class="list">
+        <li><b>Atenção curta</b><br/>Se você não gerar motivo para o cliente continuar em 10–20 segundos, perde o contato.</li>
+        <li><b>Objeção rápida</b><br/>“Tá caro”, “vou pensar”, “não tenho tempo” surgem cedo. Você precisa saber conduzir.</li>
+        <li><b>Comparação por preço</b><br/>Se você começa por preço, vira leilão. Se começa por uso/valor, vira solução.</li>
+        <li><b>Decisão guiada</b><br/>O cliente raramente decide sozinho na hora. Você precisa orientar e fechar o próximo passo.</li>
+      </ul>
+
+      <div class="h2">2.2 — O que NÃO funciona (e por quê)</div>
+      <ul class="list">
+        <li>Preço seco no início: transforma sua venda em disputa sem valor.</li>
+        <li>Falar demais: o cliente não sente que você entendeu a necessidade.</li>
+        <li>Debater concorrência: perde tempo e autoridade (você vira “comparador”).</li>
+        <li>Não pedir a venda: você explica, o cliente gosta, mas não decide.</li>
+      </ul>
+
+      <div class="h2">2.3 — O que funciona (padrão campeão)</div>
+      <ul class="list">
+        <li>Abertura: motivo + permissão curta.</li>
+        <li>Diagnóstico: 3 a 5 perguntas de uso.</li>
+        <li>Proposta: valor conectando à dor do cliente.</li>
+        <li>Fechamento: escolha guiada (E/OU), com próximo passo objetivo.</li>
+      </ul>
+
+      <div class="note"><b>Princípio:</b> Ativo é condução. Quem conduz, vende. Quem espera, perde.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="400" width="170" height="170"/>
+        <use href="#star" x="260" y="490" width="110" height="110"/>
+        <use href="#star" x="410" y="420" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 3 -->
+    <section class="page mobile-section" id="sec-08">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Mentalidade de alta performance (disciplina e consistência)</div>
+      <div class="p"><b>Página 3</b></div>
+
+      <div class="p">Alta performance é consequência de disciplina. A operação premia consistência. O vendedor campeão não depende de humor, nem de “dia bom”. Ele depende de rotina e método.</div>
+
+      <div class="h2">3.1 — As três verdades do vendedor campeão</div>
+      <ul class="list">
+        <li>Venda é técnica, não sorte: técnica é treinável e repetível.</li>
+        <li>Resultado vem da repetição correta: repetir erro gera cansaço e frustração.</li>
+        <li>Disciplina paga mais que talento: talento sem rotina vira oscilação.</li>
+      </ul>
+
+      <div class="h2">3.2 — Como lidar com rejeição (sem perder energia)</div>
+      <div class="p">Rejeição no ativo é normal. O cliente não rejeita você: rejeita o contexto da ligação. Você precisa de postura profissional para manter ritmo sem cair emocionalmente.</div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="h3">Postura correta</div>
+          <ul class="list">
+            <li>Voz firme e calma</li>
+            <li>Ritmo de fala controlado</li>
+            <li>Foco em processo</li>
+            <li>Próximo passo sempre claro</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="h3">Erros emocionais</div>
+          <ul class="list">
+            <li>Ficar defensivo</li>
+            <li>Discutir com cliente</li>
+            <li>Desacelerar após “não”</li>
+            <li>Perder padrão de abordagem</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note"><b>Regra prática:</b> sua meta diária é executar o processo com qualidade. O resultado é consequência.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="390" width="170" height="170"/>
+        <use href="#star" x="260" y="480" width="110" height="110"/>
+        <use href="#star" x="400" y="410" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 4 -->
+    <section class="page mobile-section" id="sec-09">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Papel do vendedor Claro (consultor, não tirador de pedido)</div>
+      <div class="p"><b>Página 4</b></div>
+
+      <div class="p">O vendedor Claro é consultor comercial. Isso significa que você tem responsabilidade de orientar o cliente para uma escolha que faça sentido. Você não está “replicando oferta”; está oferecendo solução com base em cenário de uso.</div>
+
+      <div class="h2">4.1 — O que o cliente realmente quer</div>
+      <div class="p">Internet que não cai · Streaming sem travar · Videochamada estável · Wi-Fi funcionando na casa · Menos stress</div>
+      <div class="p">O cliente raramente quer “800 Mega”. Ele quer parar de passar raiva. Você precisa traduzir o produto para a vida do cliente.</div>
+
+      <div class="h2">4.2 — Sua obrigação na ligação</div>
+      <ul class="list">
+        <li>Entender o cenário em poucos minutos (diagnóstico);</li>
+        <li>Apresentar a proposta conectada a esse cenário;</li>
+        <li>Garantir que o cliente entendeu o que está contratando;</li>
+        <li>Conduzir fechamento e confirmação (evitar dúvidas posteriores);</li>
+        <li>Manter postura ética e profissional (ver Manual de Boa Conduta na Parte 3/3).</li>
+      </ul>
+
+      <div class="note"><b>Autoridade nasce de clareza:</b> quando você domina produto e processo, sua fala fica segura e o cliente confia.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="400" width="170" height="170"/>
+        <use href="#star" x="260" y="490" width="110" height="110"/>
+        <use href="#star" x="410" y="420" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 5 -->
+    <section class="page mobile-section" id="sec-10">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Portfólio: o que vendemos e por que o combo vende mais</div>
+      <div class="p"><b>Página 5</b></div>
+
+      <div class="p">O portfólio Claro permite trabalhar com internet (Virtua), linhas móveis e combos. Quanto mais solução completa o cliente percebe, mais ele tende a fechar e permanecer.</div>
+
+      <div class="h2">5.1 — Produtos (visão comercial, não técnica)</div>
+      <div class="p"><b>Claro Fibra (Virtua)</b><br/>Base da casa conectada. Estabilidade e capacidade para múltiplos aparelhos.</div>
+      <div class="p"><b>Claro Móvel</b><br/>Controle/Pós para mobilidade. Ajuda a compor combo e valor percebido.</div>
+      <div class="p"><b>MPlay (benefícios digitais)</b><br/>Aumenta valor percebido e retenção. Deve ser apresentado como parte da solução.</div>
+
+      <div class="h2">5.2 — Por que combo retém mais</div>
+      <ul class="list">
+        <li>O cliente sente que está levando “mais pelo mesmo pagamento”;</li>
+        <li>Maior percepção de benefício e conveniência;</li>
+        <li>Menor chance de cancelar por “não ver valor”;</li>
+        <li>Mais oportunidades de campanhas e remuneração (conforme política interna).</li>
+      </ul>
+
+      <div class="note"><b>Atenção:</b> Prometer benefício inexistente ou não previsto na oferta gera cancelamento, quebra e risco disciplinar.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="390" width="170" height="170"/>
+        <use href="#star" x="260" y="480" width="110" height="110"/>
+        <use href="#star" x="400" y="410" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 6 -->
+    <section class="page mobile-section" id="sec-11">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Claro Fibra (Virtua): vender valor e experiência</div>
+      <div class="p"><b>Página 6</b></div>
+
+      <div class="p">Virtua deve ser vendido como experiência: estabilidade, capacidade e tranquilidade. O cliente compra “vida digital funcionando”, não um número.</div>
+
+      <div class="h2">6.1 — Benefícios traduzidos (linguagem do cliente)</div>
+      <ul class="list">
+        <li>Estabilidade: “não cair quando a casa inteira está online”.</li>
+        <li>Capacidade: “vários aparelhos ao mesmo tempo sem engasgar”.</li>
+        <li>Streaming: “menos travamento na TV e no celular”.</li>
+        <li>Home office/estudo: “videochamada estável e sem queda”.</li>
+      </ul>
+
+      <div class="h2">6.2 — Erros comuns (evite)</div>
+      <ul class="list">
+        <li>Começar por preço e virar leilão;</li>
+        <li>Discutir tecnologia em excesso;</li>
+        <li>Falar de velocidade sem conectar ao uso;</li>
+        <li>Não validar o cenário do cliente antes da oferta.</li>
+      </ul>
+
+      <div class="note"><b>Boa prática:</b> antes de falar preço, faça o cliente reconhecer a necessidade com perguntas simples.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="400" width="170" height="170"/>
+        <use href="#star" x="260" y="490" width="110" height="110"/>
+        <use href="#star" x="410" y="420" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 7 -->
+    <section class="page mobile-section" id="sec-12">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Virtua + MPlay: estratégia de retenção e ganho</div>
+      <div class="p"><b>Página 7</b></div>
+
+      <div class="p">Virtua + MPlay é estratégia: aumenta valor percebido e reduz cancelamento. Para o vendedor, melhora estabilidade de ganhos por fortalecer produção com qualidade.</div>
+
+      <div class="h2">7.1 — O que muda quando você agrega MPlay</div>
+      <div class="grid">
+        <div class="card">
+          <div class="h3">Percepção do cliente</div>
+          <ul class="list">
+            <li>Oferta “mais completa”</li>
+            <li>Menos comparação por preço</li>
+            <li>Maior sensação de vantagem</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="h3">Impacto na operação</div>
+          <ul class="list">
+            <li>Mais retenção</li>
+            <li>Mais satisfação</li>
+            <li>Menos quebra/cancelamento</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="h2">7.2 — Como apresentar (sem parecer “extra”)</div>
+      <div class="p">Modelo de fala: “Além da internet estável, você já leva benefícios digitais que fazem sentido pro seu uso. Assim você não fica pagando coisas separadas e ainda melhora o custo-benefício.”</div>
+
+      <div class="note"><b>Regra de ouro:</b> MPlay é parte da solução. Se você apresenta como ‘adicional’, o cliente trata como ‘dispensável’.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="390" width="170" height="170"/>
+        <use href="#star" x="260" y="480" width="110" height="110"/>
+        <use href="#star" x="400" y="410" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 8 -->
+    <section class="page mobile-section" id="sec-13">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Ofertas e posicionamento (PF x PJ) + critérios de abordagem</div>
+      <div class="p"><b>Página 8</b></div>
+
+      <div class="p">O vendedor precisa ter clareza do posicionamento de oferta para evitar confusão e promessas erradas. A estratégia muda conforme o perfil: PF geralmente é uso residencial; PJ (CNPJ) pode ser uso comercial ou home office formalizado.</div>
+
+      <div class="h2">8.1 — Ofertas-base (conforme informado)</div>
+      <div class="p"><b>CNPJ:</b> 800 Mega + Wi-Fi 6 + McAfee — R$ 99,90/mês.</div>
+      <div class="p"><b>CPF:</b> Combo Multi 600 Mega + Pós 60GB com Globoplay — R$ 109,90 por 6 meses (demais condições conforme campanha).</div>
+
+      <div class="h2">8.2 — Critérios para direcionar oferta</div>
+      <ol class="list">
+        <li>Confirme se é PF ou PJ ( CPF / CNPJ ).</li>
+        <li>Entenda cenário de uso (casa, empresa, home office, equipe, horários).</li>
+        <li>Apresente a oferta como solução (valor antes do preço).</li>
+        <li>Valide entendimento do cliente (o que está incluso, valores e próximos passos).</li>
+      </ol>
+
+      <div class="note"><b>Proibição operacional:</b> não inventar benefícios, não prometer condições não confirmadas e não “forçar” PF como PJ ou vice-versa.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="405" width="170" height="170"/>
+        <use href="#star" x="260" y="495" width="110" height="110"/>
+        <use href="#star" x="410" y="425" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 9 -->
+    <section class="page mobile-section" id="sec-14">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Estrutura da ligação: fluxo, cadência e controle</div>
+      <div class="p"><b>Página 9</b></div>
+
+      <div class="p">Uma ligação vencedora tem estrutura. A estrutura te protege da improvisação, melhora sua taxa de conversão e reduz “vazamento” para objeções inevitáveis.</div>
+
+      <div class="h2">9.1 — O fluxo padrão (sempre)</div>
+      <ul class="list">
+        <li>Abertura objetiva: motivo + permissão curta.</li>
+        <li>Diagnóstico: perguntas rápidas e direcionadas.</li>
+        <li>Proposta: conectar solução às dores.</li>
+        <li>Ancoragem: valor → benefícios → preço.</li>
+        <li>Fechamento: escolha guiada e próximo passo.</li>
+        <li>Confirmação: dados, instalação, resumo no WhatsApp.</li>
+      </ul>
+
+      <div class="h2">9.2 — O que é “controle” na ligação (sem ser chato)</div>
+      <ul class="list">
+        <li>Você define o objetivo da conversa;</li>
+        <li>Você faz perguntas curtas e escuta de verdade;</li>
+        <li>Você evita longos debates e traz o cliente de volta ao ponto;</li>
+        <li>Você finaliza com ação: fechar, agendar ou retorno com data/horário.</li>
+      </ul>
+
+      <div class="note"><b>Boa prática:</b> se o cliente desvia, você valida e retoma: “Entendi. Só pra eu te orientar certo: hoje trava mais em qual horário?”</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="395" width="170" height="170"/>
+        <use href="#star" x="260" y="485" width="110" height="110"/>
+        <use href="#star" x="400" y="415" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 10 -->
+    <section class="page mobile-section" id="sec-15">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Diagnóstico comercial: perguntas, escuta e direcionamento</div>
+      <div class="p"><b>Página 10</b></div>
+
+      <div class="p">Diagnóstico é a base. É aqui que você para de vender “plano” e passa a vender “solução”. No ativo, o diagnóstico precisa ser rápido e certeiro — sem interrogatório.</div>
+
+      <div class="h2">10.1 — Perguntas essenciais (use 3 a 5)</div>
+      <ul class="list">
+        <li>“Quantas pessoas usam internet aí?”</li>
+        <li>“É mais trabalho/estudo ou streaming?”</li>
+        <li>“Trava quando todo mundo usa junto?”</li>
+        <li>“O Wi-Fi chega bem nos quartos?”</li>
+        <li>“Você usa videochamada/jogo online?”</li>
+      </ul>
+
+      <div class="h2">10.2 — Escuta ativa (como aplicar)</div>
+      <ul class="list">
+        <li>Procure palavras de dor: “cai”, “trava”, “fraco”, “não pega”, “raiva”.</li>
+        <li>Repita o cenário com suas palavras (o cliente se sente compreendido).</li>
+        <li>Conecte a dor ao benefício: estabilidade, capacidade, experiência.</li>
+      </ul>
+      <div class="p">Modelo: “Entendi. Então o problema maior é travar quando todo mundo usa. Nesse caso, o que resolve é estabilidade e capacidade pra vários aparelhos.”</div>
+
+      <div class="h2">10.3 — Direcionamento (sem parecer empurrão)</div>
+      <div class="p">Direcionar é orientar. Você mostra o caminho com base no uso. Quando o cliente sente que você “acertou o cenário”, ele relaxa e aceita melhor a proposta.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="405" width="170" height="170"/>
+        <use href="#star" x="260" y="495" width="110" height="110"/>
+        <use href="#star" x="410" y="425" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 11 -->
+    <section class="page mobile-section" id="sec-16">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+
+      <div class="h1">Técnica de vendas (Fundamentos): clareza, ritmo e condução</div>
+      <div class="p"><b>Página 11</b></div>
+
+      <div class="p">A técnica no ativo tem base simples: clareza (o cliente entende), ritmo (você não perde o controle) e condução (você define o próximo passo). Na Parte 2/3, vamos aprofundar rapport, autoridade, prova social e escassez com exemplos completos.</div>
+
+      <div class="h2">11.1 — Clareza (o cliente precisa entender sem esforço)</div>
+      <ul class="list">
+        <li>Use frases curtas e objetivas;</li>
+        <li>Evite termos técnicos desnecessários;</li>
+        <li>Resuma o cenário do cliente antes da proposta;</li>
+        <li>Confirme entendimento: “Faz sentido no seu uso?”</li>
+      </ul>
+
+      <div class="h2">11.2 — Ritmo (você guia a conversa)</div>
+      <ul class="list">
+        <li>Faça uma pergunta por vez;</li>
+        <li>Não deixe o cliente “pular etapas” sem você acompanhar;</li>
+        <li>Se a conversa vira debate, retome com pergunta de decisão;</li>
+        <li>Use transições: “Perfeito. Então vamos pra melhor opção.”</li>
+      </ul>
+
+      <div class="h2">11.3 — Condução (sempre um próximo passo)</div>
+      <div class="p"><b>Regra operacional:</b> toda ligação termina em um destes 3 caminhos:</div>
+      <ul class="list">
+        <li>Fechou (contratação + confirmação);</li>
+        <li>Agendou decisão (retorno com data/hora definida);</li>
+        <li>Encaminhou WhatsApp (mensagem com CTA e retorno combinado).</li>
+      </ul>
+      <div class="p"><b>Erro comum:</b> “vou te mandar no WhatsApp” sem CTA e sem horário de retorno. Isso vira abandono de lead.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="400" width="170" height="170"/>
+        <use href="#star" x="260" y="490" width="110" height="110"/>
+        <use href="#star" x="400" y="420" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 12 -->
+    <section class="page mobile-section" id="sec-17">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+      <div class="h1">Técnicas avançadas: rapport (conexão) sem enrolação</div>
+      <div class="p"><b>Página 12</b></div>
+
+      <div class="p">No call center ativo, rapport é o que transforma uma ligação “fria” em uma conversa que o cliente aceita manter. Rapport não é bajular, nem fazer amizade. É criar conexão rápida por meio de postura, respeito e linguagem adequada.</div>
+
+      <div class="h2">12.1 — O que é rapport (na prática)</div>
+      <ul class="list">
+        <li>Tom de voz: firme e educado, sem pressa e sem agressividade.</li>
+        <li>Ritmo compatível: se o cliente fala devagar, você desacelera; se ele é objetivo, você vai direto.</li>
+        <li>Validação: mostrar que entendeu a fala do cliente (“Entendi, então hoje o problema é…”).</li>
+        <li>Respeito ao tempo: pedir permissão curta (“posso te fazer 2 perguntas rápidas?”).</li>
+      </ul>
+
+      <div class="h2">12.2 — Como construir rapport em 20 segundos</div>
+      <ol class="list">
+        <li>Apresente-se e diga o motivo com objetividade.</li>
+        <li>Peça permissão curta (controle sem ser invasivo).</li>
+        <li>Faça uma pergunta simples de uso (o cliente começa a falar).</li>
+        <li>Valide a resposta e conecte à solução (“faz sentido…”).</li>
+      </ol>
+
+      <div class="h2">12.3 — Frases de rapport (curtas e seguras)</div>
+      <div class="p"><b>Quando o cliente está apressado</b><br/>
+        “Eu vou ser bem direto. São duas perguntas pra eu te orientar certo e não te oferecer coisa errada. Pode ser?”<br/>
+        “Perfeito, eu prometo ser rápido: hoje a internet atende bem ou trava em algum horário?”
+      </div>
+      <div class="p"><b>Quando o cliente está desconfiado</b><br/>
+        “Entendo sua dúvida. Pra te deixar confortável, eu só preciso confirmar seu cenário de uso pra te passar uma condição que aparece pro seu endereço.”<br/>
+        “Se não fizer sentido, eu encerro e não tomo mais seu tempo. Combinado?”
+      </div>
+
+      <div class="note"><b>Erro comum:</b> alongar o rapport com conversa inútil. No ativo, rapport é conexão rápida + respeito + clareza.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="390" width="170" height="170"/>
+        <use href="#star" x="260" y="480" width="110" height="110"/>
+        <use href="#star" x="400" y="410" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 13 -->
+    <section class="page mobile-section" id="sec-18">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+      <div class="h1">Autoridade: como soar profissional sem ser arrogante</div>
+      <div class="p"><b>Página 13</b></div>
+
+      <div class="p">Autoridade é a sensação de que você sabe o que está fazendo. No ativo, autoridade é decisiva porque reduz insegurança do cliente e acelera a tomada de decisão. Autoridade não é mandar; é orientar com clareza.</div>
+
+      <div class="h2">13.1 — De onde nasce a autoridade</div>
+      <ul class="list">
+        <li>Domínio do fluxo: você faz as perguntas certas e conduz com calma.</li>
+        <li>Domínio do produto: você explica em linguagem simples, sem confusão.</li>
+        <li>Segurança no próximo passo: você não “pede desculpa por vender”.</li>
+        <li>Coerência: promessa alinhada ao que a operação realmente entrega.</li>
+      </ul>
+
+      <div class="h2">13.2 — Linguagem de autoridade (padrão recomendado)</div>
+      <div class="grid">
+        <div class="card">
+          <div class="h3">Evite (enfraquece)</div>
+          <ul class="list">
+            <li>“Eu acho que…”</li>
+            <li>“Talvez funcione…”</li>
+            <li>“Se você quiser…” (sem condução)</li>
+            <li>“Qualquer coisa…” (sem compromisso)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="h3">Use (fortalece)</div>
+          <ul class="list">
+            <li>“Pelo seu uso, o que faz sentido é…”</li>
+            <li>“A melhor opção pro seu cenário é…”</li>
+            <li>“Pra resolver isso, o caminho é…”</li>
+            <li>“Vamos fazer assim: …”</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="h2">13.3 — Autoridade sem atrito</div>
+      <div class="p">Você pode conduzir sem parecer duro usando validação: “Entendi”, “faz sentido”, “perfeito” e depois direcionando: “então vamos na opção certa pra você”.</div>
+
+      <div class="note"><b>Regra:</b> Autoridade é o cliente sentir que você está economizando tempo dele e resolvendo um problema.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="400" width="170" height="170"/>
+        <use href="#star" x="260" y="490" width="110" height="110"/>
+        <use href="#star" x="410" y="420" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 14 -->
+    <section class="page mobile-section" id="sec-19">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+      <div class="h1">Prova social: como usar sem mentir e sem prometer o que não existe</div>
+      <div class="p"><b>Página 14</b></div>
+
+      <div class="p">Prova social é mostrar que outras pessoas, em situações parecidas, já escolheram a solução e ficaram satisfeitas. No ativo, prova social reduz insegurança e acelera decisão. Porém, precisa ser usada com ética: sem inventar números, sem “prints falsos”, sem promessas irreais.</div>
+
+      <div class="h2">14.1 — Formas seguras de prova social</div>
+      <ul class="list">
+        <li>Contexto por perfil: “A maioria dos clientes que trabalha de casa procura estabilidade pra videochamada.”</li>
+        <li>Contexto por uso: “Quem tem 3–4 pessoas conectadas costuma sentir diferença quando muda para uma internet mais estável.”</li>
+        <li>Contexto por dor: “Clientes que reclamavam de travamento geralmente melhoram quando o plano atende o uso real.”</li>
+        <li>Contexto local (sem exagero): “Tem bastante gente aí na região que está optando por essa condição.”</li>
+      </ul>
+
+      <div class="h2">14.2 — Prova social no WhatsApp (curta)</div>
+      <div class="p"><b>Mensagem de reforço</b><br/>
+        “Esse plano é o que mais resolve quando a casa tem muita gente conectada e o Wi-Fi precisa render melhor. É o que a maioria escolhe quando quer parar com travamento.”
+      </div>
+      <div class="p"><b>Mensagem com CTA</b><br/>
+        “Pelo seu uso, é a opção mais indicada. Posso seguir com a contratação agora e já agendar a instalação?”
+      </div>
+
+      <div class="note"><b>Proibição:</b> não crie depoimentos, não use números inventados (“90% dos clientes…”), não prometa “nunca cai”. Prova social tem que ser plausível e ética.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="395" width="170" height="170"/>
+        <use href="#star" x="260" y="485" width="110" height="110"/>
+        <use href="#star" x="400" y="415" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 15 -->
+    <section class="page mobile-section" id="sec-20">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+      <div class="h1">Escassez e urgência: como gerar ação sem manipular</div>
+      <div class="p"><b>Página 15</b></div>
+
+      <div class="p">No ativo, o cliente tende a adiar. Escassez e urgência existem para reduzir procrastinação, não para enganar. Você deve usar escassez de forma ética: baseada em agenda, condição, janela de oferta ou disponibilidade real.</div>
+
+      <div class="h2">15.1 — Tipos de escassez que funcionam (e são seguras)</div>
+      <ul class="list">
+        <li>Agenda de instalação: “Hoje eu consigo encaixar instalação mais rápido. Quer garantir o melhor horário?”</li>
+        <li>Janela de condição: “Essa condição aparece disponível agora para o seu endereço. Posso garantir hoje.”</li>
+        <li>Prioridade de atendimento: “Fechando hoje, eu já deixo encaminhado e você não perde tempo depois.”</li>
+        <li>Economia imediata: “Se você fechar agora, já começa pagando na condição vigente.”</li>
+      </ul>
+
+      <div class="h2">15.2 — O que NÃO é escassez (é mentira)</div>
+      <ul class="list">
+        <li>“Última chance do ano” sem base;</li>
+        <li>“Acaba em 10 minutos” sem regra real;</li>
+        <li>“Só tem 3 vagas” inventado;</li>
+        <li>Pressão agressiva (“se não fechar agora, tchau”).</li>
+      </ul>
+
+      <div class="h2">15.3 — Exemplos prontos (ética + condução)</div>
+      <div class="p"><b>Escassez de agenda</b><br/>“Pra sua região, hoje eu consigo tentar uma instalação mais rápida. Quer que eu já garanta o agendamento?”</div>
+      <div class="p"><b>Escassez de condição</b><br/>“Essa condição está disponível pro seu endereço agora. Posso deixar garantido hoje, pra você não perder.”</div>
+
+      <div class="note"><b>Regra:</b> Urgência serve para ajudar o cliente a decidir, não para enganar o cliente.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="400" width="170" height="170"/>
+        <use href="#star" x="260" y="490" width="110" height="110"/>
+        <use href="#star" x="410" y="420" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 16 -->
+    <section class="page mobile-section" id="sec-21">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+      <div class="h1">Ancoragem de valor (a base para derrubar “tá caro”)</div>
+      <div class="p"><b>Página 16</b></div>
+
+      <div class="p">Ancoragem é apresentar o conjunto de benefícios antes do preço. Quando você fala preço cedo, o cliente compara com “o mais barato”. Quando você ancora valor, o cliente compara com “a experiência”.</div>
+
+      <div class="h2">16.1 — Estrutura de ancoragem (padrão ouro)</div>
+      <ol class="list">
+        <li>Resumo do cenário: “Pelo seu uso…”</li>
+        <li>Dor: “Hoje o que te atrapalha é…”</li>
+        <li>Solução: “Então você precisa de estabilidade + capacidade…”</li>
+        <li>Agregação: “Além disso, já leva benefícios digitais…”</li>
+        <li>Preço com contexto: “Por isso, fica em…”</li>
+        <li>Fechamento guiado: “Vamos fazer agora ou agendar?”</li>
+      </ol>
+
+      <div class="h2">16.2 — Exemplo de fala (completa)</div>
+      <div class="p">Modelo: “Pelo seu uso, com várias pessoas conectadas e streaming, o que resolve é uma internet estável e com capacidade pra não travar quando todo mundo usa. Além disso, você já leva benefícios digitais que aumentam o custo-benefício. Dentro disso, a condição fica em X. Posso seguir com a contratação agora ou prefere agendar a instalação no próximo dia útil?”</div>
+
+      <div class="note"><b>Importante:</b> não substitua “X” por valores que não estejam confirmados na oferta do cliente. Valor sempre precisa ser o correto para PF ou PJ.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="395" width="170" height="170"/>
+        <use href="#star" x="260" y="485" width="110" height="110"/>
+        <use href="#star" x="400" y="415" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 17 -->
+    <section class="page mobile-section" id="sec-22">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+      <div class="h1">Fechamento avançado: escolha guiada, confirmação e próximo passo</div>
+      <div class="p"><b>Página 17</b></div>
+
+      <div class="p">Fechar é orientar a decisão. A maioria das vendas perdidas não é por preço — é por falta de condução. Se você não pede a venda, você não vende. O fechamento mais eficiente é o E/OU (escolha guiada).</div>
+
+      <div class="h2">17.1 — Formatos de fechamento que funcionam</div>
+      <div class="p"><b>Escolha guiada (E/OU)</b><br/>
+        “Prefere instalar amanhã ou no próximo dia útil?”<br/>
+        “Quer que eu siga agora ou você prefere que eu agende e confirme por WhatsApp?”
+      </div>
+      <div class="p"><b>Fechamento por confirmação progressiva</b></div>
+      <ul class="list">
+        <li>Confirmar endereço;</li>
+        <li>Confirmar documento;</li>
+        <li>Confirmar contato/WhatsApp;</li>
+        <li>Confirmar melhor dia/turno.</li>
+      </ul>
+
+      <div class="h2">17.2 — O que fazer quando o cliente diz “vou pensar”</div>
+      <div class="p"><b>Três perguntas que salvam venda:</b><br/>
+        “O que faltou para você decidir hoje?”<br/>
+        “É dúvida sobre valor, instalação ou benefício?”<br/>
+        “Se eu tirar essa dúvida agora, você fecha comigo?”
+      </div>
+
+      <div class="h2">17.3 — Confirmação final (reduz cancelamento)</div>
+      <ul class="list">
+        <li>Repetir em uma frase o que o cliente contratou;</li>
+        <li>Validar valor e condição (sem confusão);</li>
+        <li>Orientar próximos passos (instalação e contato);</li>
+        <li>Enviar resumo no WhatsApp com CTA “ok confirmado”.</li>
+      </ul>
+
+      <div class="note"><b>Regra:</b> Fechamento bem feito reduz cancelamento. Cancelamento reduz dinheiro. Venda com clareza é venda sustentável.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="405" width="170" height="170"/>
+        <use href="#star" x="260" y="495" width="110" height="110"/>
+        <use href="#star" x="410" y="425" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 18 -->
+    <section class="page mobile-section" id="sec-23">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+      <div class="h1">WhatsApp e redes sociais: processo em 5 etapas (conversão)</div>
+      <div class="p"><b>Página 18</b></div>
+
+      <div class="p">WhatsApp e redes sociais são extensões do seu funil. No ativo, a conversa por mensagem precisa ser curta, clara e com direção. Abaixo está um processo de 5 etapas para não deixar o cliente “sumir”.</div>
+
+      <div class="h2">18.1 — Etapa 1: Abertura (contexto + permissão)</div>
+      <div class="p">Modelo: “Olá! Sou da Claro. Verifiquei uma condição de internet disponível para o seu endereço. Posso confirmar seu bairro/rua para te orientar certo?”</div>
+
+      <div class="h2">18.2 — Etapa 2: Diagnóstico rápido (1 pergunta)</div>
+      <div class="p">Modelo: “Hoje a internet atende bem ou costuma travar quando todo mundo usa?”</div>
+
+      <div class="h2">18.3 — Etapa 3: Proposta (benefício primeiro)</div>
+      <div class="p">Modelo: “Pelo seu uso, a opção indicada é uma internet mais estável e com capacidade pra vários aparelhos. Assim você reduz travamento e melhora streaming/videochamada.”</div>
+
+      <div class="h2">18.4 — Etapa 4: Prova/segurança + urgência ética</div>
+      <div class="p">Modelo: “Essa é a opção que mais resolve quando a casa tem muita gente conectada. Se você quiser, eu já deixo encaminhado hoje pra garantir o melhor agendamento.”</div>
+
+      <div class="h2">18.5 — Etapa 5: Fechamento (CTA)</div>
+      <div class="p">Modelo: “Posso seguir com a contratação agora e já agendar a instalação?”</div>
+
+      <div class="note"><b>Erro comum:</b> mandar tabela longa ou texto enorme. Mensagem boa tem 1 ideia + 1 CTA.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="395" width="170" height="170"/>
+        <use href="#star" x="260" y="485" width="110" height="110"/>
+        <use href="#star" x="400" y="415" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 19 -->
+    <section class="page mobile-section" id="sec-24">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+      <div class="h1">Objeções reais: mapa completo + como conduzir sem debater</div>
+      <div class="p"><b>Página 19</b></div>
+
+      <div class="p">Objeção não é ataque. É pedido de segurança. O vendedor profissional não “rebate” o cliente; ele esclarece, retoma valor e conduz para decisão. O segredo é responder por lógica (processo), não por emoção.</div>
+
+      <div class="h2">19.1 — Regra de ouro para qualquer objeção</div>
+      <ol class="list">
+        <li>Validar: “Entendi / faz sentido / perfeito.”</li>
+        <li>Investigar: “É por preço, por instalação ou por confiança?”</li>
+        <li>Retomar valor: cenário do cliente + benefício principal.</li>
+        <li>Conduzir: próximo passo (fechar/agendar/WhatsApp com CTA).</li>
+      </ol>
+
+      <div class="h2">19.2 — “Tá caro” (a lógica correta)</div>
+      <div class="p"><b>Como responder (estrutura)</b><br/>
+        Valide: “Entendo.”<br/>
+        Compare com o custo da dor (travamento, queda, estresse).<br/>
+        Mostre valor total (estabilidade + capacidade + benefícios).<br/>
+        Feche com escolha guiada (E/OU).
+      </div>
+      <div class="p"><b>Exemplo prático (fala)</b><br/>
+        “Entendo. Só que pelo seu cenário, o que te trava hoje é cair e engasgar quando todo mundo usa. A proposta aqui é estabilidade e capacidade pra vários aparelhos, além dos benefícios digitais. Por isso o valor faz sentido. Vamos seguir agora ou prefere agendar a instalação pro próximo dia útil?”
+      </div>
+
+      <div class="h2">19.3 — “Vou pensar” (o que isso realmente significa)</div>
+      <div class="p">Objetivo: descobrir o motivo real por trás do “vou pensar”.</div>
+      <div class="p">“O que faltou para você decidir hoje?”<br/>
+        “É dúvida de valor, instalação ou benefício?”<br/>
+        “Se eu esclarecer agora, você fecha comigo?”
+      </div>
+
+      <div class="h2">19.4 — “Já tenho internet” (comparação por experiência, não por preço)</div>
+      <div class="p"><b>Três perguntas que abrem a venda</b><br/>
+        “Ela atende bem ou trava em algum horário?”<br/>
+        “Quantas pessoas usam ao mesmo tempo?”<br/>
+        “O Wi-Fi chega bem nos cômodos?”
+      </div>
+
+      <div class="p"><b>Direcionamento correto</b><br/>
+        Se a atual “atende”, venda conveniência/benefício. Se “não atende”, venda solução (estabilidade e capacidade) e conduza fechamento.
+      </div>
+
+      <div class="note"><b>19.5 — “Não tenho tempo” (ganhar 30 segundos)</b><br/>
+        Modelo: “Eu vou ser bem rápido: duas perguntas pra eu te orientar certo e não te oferecer coisa errada. Pode ser?”<br/>
+        Se aceitar: faça 2 perguntas de diagnóstico e já conduza para retorno/agendamento.<br/>
+        <b>Erro mortal:</b> discutir ou tentar “vencer” objeção. Sua meta é conduzir o cliente para o próximo passo.
+      </div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="405" width="170" height="170"/>
+        <use href="#star" x="260" y="495" width="110" height="110"/>
+        <use href="#star" x="410" y="425" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 20 -->
+    <section class="page mobile-section" id="sec-25">
+      <div class="side-tag">Uso interno — Operação Claro</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Treinamento</div></div>
+      <div class="h1">Rotina de alta performance: cadência, follow-up e controle de funil</div>
+      <div class="p"><b>Página 20</b></div>
+
+      <div class="p">O vendedor campeão opera como máquina: cadência, registro e follow-up. Sem rotina, você vira refém de momentos e “sorte”. Rotina é o que transforma o método em resultado.</div>
+
+      <div class="h2">20.1 — Cadência diária (modelo operacional)</div>
+      <ul class="list">
+        <li>Blocos de ligação: períodos sem interrupção para volume.</li>
+        <li>Registro imediato: anotação do cenário e objeção real.</li>
+        <li>WhatsApp com direção: 1 ideia + 1 CTA.</li>
+        <li>Follow-up com horário: nada de “qualquer coisa eu chamo”.</li>
+      </ul>
+
+      <div class="h2">20.2 — Organização de funil (simples e eficiente)</div>
+      <div class="p"><b>Status recomendados</b></div>
+      <ul class="list">
+        <li>Contato sem interesse</li>
+        <li>Contato com objeção</li>
+        <li>Interessado (aguarda dados)</li>
+        <li>Interessado (aguarda decisão)</li>
+        <li>Fechado / Agendado</li>
+      </ul>
+      <div class="p"><b>Regra do follow-up</b><br/>
+        Retorno no horário combinado; Retomar dor + valor em 1 frase; Fazer pergunta de decisão; Conduzir para agendamento/fechamento.
+      </div>
+
+      <div class="h2">20.3 — Checklist diário (o que garante resultado)</div>
+      <ol class="list">
+        <li>Começar com padrão de abertura (sem inventar).</li>
+        <li>Diagnóstico em todas as ligações (mín. 2 perguntas).</li>
+        <li>Falar valor antes do preço.</li>
+        <li>Fechar ou agendar decisão (sempre).</li>
+        <li>Registrar cenário e próxima ação.</li>
+      </ol>
+
+      <div class="note"><b>Regra:</b> consistência gera categoria, categoria gera dinheiro.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="395" width="170" height="170"/>
+        <use href="#star" x="260" y="485" width="110" height="110"/>
+        <use href="#star" x="400" y="415" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 21 -->
+    <section class="page mobile-section" id="sec-26">
+      <div class="side-tag">Uso interno — Política Comercial</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Política</div></div>
+      <div class="h1">Política comercial — Vendedor (salário, categorias, comissões e campanhas)</div>
+      <div class="p"><b>Página 21</b></div>
+
+      <div class="p">Esta seção apresenta a política comercial interna conforme informações fornecidas. A remuneração é composta por fixo e variáveis (bônus, campanhas e comissões), vinculadas a metas e regras de qualidade.</div>
+
+      <div class="h2">21.1 — Salário fixo (Vendedor)</div>
+      <div class="p"><b>Salário fixo:</b> R$ 1.601,48.</div>
+
+      <div class="h2">21.2 — Categorias mensais (Vendedor) + bônus</div>
+      <ul class="list">
+        <li><b>BRONZE:</b> 15 VIRTUAS + 6 MPlay → Bônus R$ 198,52 → Total R$ 1.800,00.</li>
+        <li><b>PRATA:</b> 20 a 24 VIRTUAS + 8 MPlay → Bônus R$ 398,52 → Total R$ 2.000,00.</li>
+        <li><b>OURO:</b> 25 VIRTUAS ou mais + 10 MPlay → Bônus R$ 658,52 → Total R$ 2.300,00.</li>
+      </ul>
+
+      <div class="h2">21.3 — Benefícios por categoria (Vendedor)</div>
+      <ul class="list">
+        <li><b>OURO:</b> Voucher restaurante parceiro de R$ 250,00.</li>
+        <li><b>PRATA:</b> Voucher restaurante parceiro de R$ 100,00.</li>
+        <li><b>BRONZE:</b> Não aplicável.</li>
+      </ul>
+
+      <div class="h2">21.4 — Comissionamento por volume (D+50) + regra de qualidade</div>
+      <div class="p"><b>Comissão (Vendedor — D+50):</b></div>
+      <ul class="list">
+        <li>15 VIRTUAS → R$ 200,00</li>
+        <li>20 VIRTUAS → R$ 600,00</li>
+        <li>25 VIRTUAS → R$ 1.000,00</li>
+        <li>30 VIRTUAS → R$ 1.500,00</li>
+        <li>35 VIRTUAS → R$ 2.000,00</li>
+      </ul>
+      <div class="p"><b>Condição:</b> mínimo de 80% de pagamento da primeira fatura dos clientes vendidos.</div>
+
+      <div class="h2">21.5 — Campanhas fixas (Vendedor)</div>
+      <div class="p"><b>Campanha diária:</b> 02 vendas → liberação | 03 vendas → PIX R$ 50,00 | 04 vendas → PIX R$ 100,00.</div>
+      <div class="p"><b>Campanha semanal:</b> 07 vendas → folga sábado | 08 vendas → folga + PIX R$ 50,00 | 09 vendas → folga + kit churrasco (ou equivalente).</div>
+      <div class="note">Importante: bônus/campanhas/comissões são premiações variáveis conforme política interna e podem sofrer ajustes pela gestão.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="410" width="170" height="170"/>
+        <use href="#star" x="260" y="500" width="110" height="110"/>
+        <use href="#star" x="410" y="430" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 22 -->
+    <section class="page mobile-section" id="sec-27">
+      <div class="side-tag">Uso interno — Política Comercial</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Política</div></div>
+      <div class="h1">Política comercial — Supervisor e BKO (visão de operação)</div>
+      <div class="p"><b>Página 22</b></div>
+
+      <div class="p">Entender a política do supervisor e do BKO ajuda a compreender a operação como sistema: qualidade e disciplina impactam resultados coletivos. Abaixo, os parâmetros informados.</div>
+
+      <div class="h2">22.1 — Supervisor (salário, metas e comissões)</div>
+      <div class="p"><b>Salário fixo:</b> R$ 2.108,00.</div>
+      <div class="p"><b>Categorias:</b></div>
+      <ul class="list">
+        <li><b>BRONZE:</b> 130 vendas → Bônus R$ 192,00 → Total R$ 2.300,00.</li>
+        <li><b>PRATA:</b> 160 vendas → Bônus R$ 492,00 → Total R$ 2.600,00.</li>
+        <li><b>OURO:</b> 180 vendas → Bônus R$ 892,00 → Total R$ 3.000,00.</li>
+      </ul>
+      <div class="p"><b>Comissão (D+50):</b> Bronze R$ 750,00 | Prata R$ 1.250,00 | Ouro R$ 2.000,00.</div>
+
+      <div class="h2">22.2 — BKO (fixo, bônus de qualidade e conectados)</div>
+      <div class="p"><b>Salário fixo:</b> R$ 1.900,00.</div>
+      <div class="p"><b>Bônus por índice de quebra:</b></div>
+      <ul class="list">
+        <li>Abaixo de 10% → R$ 700,00</li>
+        <li>Abaixo de 15% → R$ 500,00</li>
+        <li>Abaixo de 20% → R$ 300,00</li>
+      </ul>
+      <div class="p"><b>Bônus por conectados:</b> 300 → R$ 300,00 | 350 → R$ 500,00.</div>
+
+      <div class="h2">22.3 — O que isso muda para o vendedor (na prática)</div>
+      <ul class="list">
+        <li>Venda com clareza reduz cancelamento e quebra;</li>
+        <li>Registro correto e processo correto ajudam o pós-venda;</li>
+        <li>Disciplina (horários/pausas) sustenta produtividade;</li>
+        <li>Qualidade = manutenção de ganhos e crescimento.</li>
+      </ul>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="405" width="170" height="170"/>
+        <use href="#star" x="260" y="495" width="110" height="110"/>
+        <use href="#star" x="400" y="425" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 23 -->
+    <section class="page mobile-section" id="sec-28">
+      <div class="side-tag">Uso interno — Qualidade</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Qualidade</div></div>
+      <div class="h1">Qualidade, adimplência (D+50) e venda sustentável</div>
+      <div class="p"><b>Página 23</b></div>
+
+      <div class="p">Produção sem qualidade vira prejuízo. No modelo de comissionamento, a sustentabilidade da carteira (pagamento da 1ª fatura) influencia diretamente. Vender certo é vender com clareza, sem promessa indevida e com confirmação final.</div>
+
+      <div class="h2">23.1 — O que aumenta risco de cancelamento e quebra</div>
+      <div class="grid">
+        <div class="card">
+          <div class="h3">Erros de promessa</div>
+          <ul class="list">
+            <li>Inventar benefício;</li>
+            <li>Prometer prazo/instalação sem base;</li>
+            <li>Omitir informação de valor/condição.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="h3">Erros de condução</div>
+          <ul class="list">
+            <li>Cliente fecha sem entender;</li>
+            <li>Não confirmar dados;</li>
+            <li>Não enviar resumo no WhatsApp.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="h2">23.2 — Confirmação final (padrão obrigatório)</div>
+      <ul class="list">
+        <li>Repetir o plano/solução em 1 frase;</li>
+        <li>Confirmar valor e condição (PF/PJ);</li>
+        <li>Confirmar instalação/etapas;</li>
+        <li>Enviar resumo no WhatsApp e pedir “OK confirmado”.</li>
+      </ul>
+
+      <div class="note"><b>Regra:</b> venda sustentável reduz cancelamento, aumenta D+50 e fortalece ganhos do time.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="405" width="170" height="170"/>
+        <use href="#star" x="260" y="495" width="110" height="110"/>
+        <use href="#star" x="410" y="425" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 24 -->
+    <section class="page mobile-section" id="sec-29">
+      <div class="side-tag">Uso interno — Manual</div>
+      <div class="brand"><div class="logo"><span>LUMAR<br/>Negócios</span></div><div class="tag">Manual</div></div>
+      <div class="h1">Capítulo final — Manual de boa conduta e política interna (integrado)</div>
+      <div class="p"><b>Página 24</b></div>
+
+      <div class="p">Este capítulo integra o conteúdo do MANUAL DE BOA CONDUTA E POLÍTICA INTERNA para alinhamento comportamental, disciplina operacional e preservação de um ambiente saudável, produtivo e justo. As regras abaixo fazem parte do padrão interno e devem ser respeitadas por todos.</div>
+
+      <div class="note">Observação: o conteúdo a seguir é institucional e deve ser seguido. O descumprimento pode gerar orientações formais e medidas disciplinares conforme política interna.</div>
+
+      <div class="h2">Manual de boa conduta e política interna</div>
+      <div class="p"><b>LUMAR NEGÓCIOS EM TELECOMUNICAÇÕES LTDA</b></div>
+
+      <div class="h2">Apresentação</div>
+      <div class="p">Este manual foi elaborado para estabelecer diretrizes claras para um ambiente de trabalho profissional, saudável, produtivo e justo para todos.</div>
+      <div class="p">Acreditamos que o sucesso de uma equipe começa pela organização, disciplina e respeito. Por isso, estas regras precisam ser respeitadas e praticadas por todos que fazem parte do nosso time.</div>
+      <div class="p">A boa conduta no ambiente de trabalho é mais do que um requisito: é um reflexo dos nossos valores e da nossa cultura corporativa.</div>
+
+      <div class="h2">1. Valores e princípios</div>
+      <div class="p">Os seguintes valores orientam nossa conduta interna:</div>
+      <ul class="list">
+        <li><b>Responsabilidade:</b> Cumprimento de horários, metas e tarefas diárias.</li>
+        <li><b>Respeito:</b> Relacionamento ético com colegas, supervisores, parceiros e clientes.</li>
+        <li><b>Comprometimento:</b> Dedicação ao trabalho com foco em resultados e melhoria contínua.</li>
+        <li><b>Disciplina:</b> Cumprimento rigoroso das regras, horários e processos estabelecidos.</li>
+        <li><b>Transparência:</b> Comunicação clara e objetiva com toda a equipe.</li>
+      </ul>
+      <div class="p">Estes princípios devem nortear as atitudes dos colaboradores em todas as situações dentro da operação.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="415" width="170" height="170"/>
+        <use href="#star" x="260" y="505" width="110" height="110"/>
+        <use href="#star" x="400" y="435" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 25 -->
+    <section class="page mobile-section" id="sec-30">
+      <div class="side-tag">Uso interno — Manual</div>
+      <div class="brand"><div class="logo"><span>LUMAR<br/>Negócios</span></div><div class="tag">Manual</div></div>
+      <div class="h1">Manual de boa conduta — horários, pontualidade e pausas</div>
+      <div class="p"><b>Página 25</b></div>
+
+      <div class="h2">2. Horários e pontualidade</div>
+      <div class="p">A pontualidade é essencial para o funcionamento do call center e para o bom desempenho da operação.</div>
+      <div class="p">A gestão de horários é controlada por sistema de ponto online. O colaborador deve registrar corretamente seus horários de entrada, pausas e saída.</div>
+      <div class="p">O não cumprimento de horários compromete o fluxo de atendimento e pode gerar advertências.</div>
+
+      <div class="h2">3. Pausas e organização do tempo</div>
+      <div class="p">As pausas devem ser respeitadas e utilizadas com responsabilidade, conforme as regras e os tempos estabelecidos.</div>
+      <div class="p"><b>Tipos de pausas:</b></div>
+      <ul class="list">
+        <li>Pausa de lanche: conforme escala definida pela liderança.</li>
+        <li>Pausa de negociação: permitida por até 10 minutos por vez, conforme as regras do setor.</li>
+        <li>Pausa para banheiro: autorizada sempre que necessária; em situações emergenciais, a pausa pode ser usada a qualquer tempo.</li>
+      </ul>
+      <div class="p"><b>Estouro de pausas:</b> qualquer pausa que ultrapasse o tempo determinado será considerada conduta inadequada, passível de advertência.</div>
+      <div class="p">A liderança é responsável por acompanhar e orientar os colaboradores sobre o uso adequado das pausas.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="410" width="170" height="170"/>
+        <use href="#star" x="260" y="500" width="110" height="110"/>
+        <use href="#star" x="410" y="430" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 26 -->
+    <section class="page mobile-section" id="sec-31">
+      <div class="side-tag">Uso interno — Manual</div>
+      <div class="brand"><div class="logo"><span>LUMAR<br/>Negócios</span></div><div class="tag">Manual</div></div>
+      <div class="h1">Manual de boa conduta — condutas inadequadas, faltas e saídas</div>
+      <div class="p"><b>Página 26</b></div>
+
+      <div class="h2">4. Condutas inadequadas</div>
+      <div class="p">Algumas ações ou comportamentos são considerados incompatíveis com o ambiente de trabalho e com a cultura da empresa. São eles:</div>
+      <ul class="list">
+        <li>Permanecer deslogado do sistema sem justificativa ou sem autorização prévia.</li>
+        <li>Uso indevido do celular durante o expediente para fins pessoais, redes sociais e afins, exceto quando autorizado.</li>
+        <li>Circulação desnecessária pela operação, sem finalidade técnica, administrativa ou operacional.</li>
+        <li>Ausências ou saídas do local de trabalho sem aviso prévio ou sem justificativa formal, abandono de PA, ausência de escuta ativa.</li>
+        <li>Falta de foco no atendimento, conversas paralelas excessivas ou postura desatenta.</li>
+      </ul>
+      <div class="p">Tais condutas serão observadas pela supervisão e, caso reincidentes, estarão sujeitas ao processo disciplinar descrito neste manual.</div>
+
+      <div class="h2">5. Faltas e saídas antecipadas</div>
+      <div class="p">As ausências precisam ser comunicadas e justificadas de forma adequada:</div>
+      <ul class="list">
+        <li>Toda falta deve ser justificada com documento impresso (atestados, declarações, outros) no prazo máximo de 72 horas corridas após a ausência.</li>
+        <li>A não apresentação do documento no prazo será considerada falta injustificada.</li>
+        <li>Saídas antecipadas também devem ser comunicadas e justificadas; em casos emergenciais, a liderança deve ser imediatamente informada.</li>
+        <li>A reincidência de faltas injustificadas compromete o desempenho do colaborador e poderá gerar advertência.</li>
+      </ul>
+
+      <div class="note"><b>Diretriz:</b> disciplina é parte do resultado. Sem disciplina, não existe alta performance sustentável.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="410" width="170" height="170"/>
+        <use href="#star" x="260" y="500" width="110" height="110"/>
+        <use href="#star" x="400" y="430" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 27 -->
+    <section class="page mobile-section" id="sec-32">
+      <div class="side-tag">Uso interno — Manual</div>
+      <div class="brand"><div class="logo"><span>LUMAR<br/>Negócios</span></div><div class="tag">Manual</div></div>
+      <div class="h1">Manual de boa conduta — orientação, processo disciplinar e responsabilidade</div>
+      <div class="p"><b>Página 27</b></div>
+
+      <div class="p">O ambiente profissional é construído por regras claras e aplicação consistente. O objetivo do processo disciplinar é corrigir condutas, preservar o respeito e manter a operação organizada.</div>
+
+      <div class="h2">Diretrizes gerais</div>
+      <ul class="list">
+        <li>O colaborador deve manter postura profissional e respeitosa em todas as interações internas e externas.</li>
+        <li>O uso correto de sistemas, pausas e processos é obrigatório.</li>
+        <li>Conflitos devem ser tratados com maturidade, comunicação adequada e apoio da liderança.</li>
+        <li>Reincidências podem gerar medidas formais conforme política interna.</li>
+      </ul>
+
+      <div class="note"><b>Resumo:</b> conduta, disciplina e respeito sustentam performance, qualidade e crescimento.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="420" width="170" height="170"/>
+        <use href="#star" x="260" y="510" width="110" height="110"/>
+        <use href="#star" x="410" y="440" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 28 (Avaliação) -->
+    <section class="page mobile-section" id="sec-33">
+      <div class="side-tag">Uso interno — Avaliação</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Avaliação</div></div>
+      <div class="h1">Avaliação final do vendedor (sem gabarito)</div>
+      <div class="p"><b>Questionário</b></div>
+      <div class="p">Preencha seus dados e responda às questões. Marque apenas uma alternativa por pergunta. Este material não contém gabarito.</div>
+
+      <div class="card">
+        <div class="p"><b>Nome completo</b><br/>Digite aqui</div>
+        <div class="p"><b>Matrícula/CPF</b><br/>Digite aqui</div>
+        <div class="p"><b>Supervisor</b><br/>Digite aqui</div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="h2">1) No call center ativo, o principal papel do vendedor Claro é:</div>
+      <ul class="list">
+        <li>Informar preços e aguardar a decisão do cliente</li>
+        <li>Apresentar todas as ofertas disponíveis sem direcionamento</li>
+        <li>Conduzir o cliente até a melhor decisão comercial, de forma estruturada</li>
+        <li>Adaptar o discurso conforme o humor do cliente</li>
+      </ul>
+
+      <div class="h2">2) Por que o diagnóstico inicial é considerado uma etapa crítica da venda?</div>
+      <ul class="list">
+        <li>Porque aumenta o tempo da ligação</li>
+        <li>Porque permite criar rapport e justificar a solução apresentada</li>
+        <li>Porque evita a necessidade de fechamento direto</li>
+        <li>Porque substitui a apresentação do produto</li>
+      </ul>
+
+      <div class="h2">3) Ao vender Claro Fibra (Virtua), o erro mais comum cometido por vendedores iniciantes é:</div>
+      <ul class="list">
+        <li>Falar apenas de velocidade e não de experiência</li>
+        <li>Explicar detalhadamente a tecnologia HFC e GPON</li>
+        <li>Oferecer planos acima de 600 Mega</li>
+        <li>Priorizar clientes que trabalham em home office</li>
+      </ul>
+
+      <div class="h2">4) Qual é a principal vantagem estratégica de vender Virtua + MPlay?</div>
+      <ul class="list">
+        <li>Reduz o tempo médio de atendimento</li>
+        <li>Facilita a comparação direta com concorrentes</li>
+        <li>Aumenta valor percebido, retenção e ganho do vendedor</li>
+        <li>Elimina a necessidade de objeções</li>
+      </ul>
+
+      <div class="h2">5) Durante a ancoragem de valor, o vendedor deve:</div>
+      <ul class="list">
+        <li>Apresentar o preço antes dos benefícios</li>
+        <li>Comparar apenas com o plano mais barato do mercado</li>
+        <li>Focar nos benefícios e na solução antes de falar em preço</li>
+        <li>Evitar mencionar serviços adicionais</li>
+      </ul>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="430" width="170" height="170"/>
+        <use href="#star" x="260" y="520" width="110" height="110"/>
+        <use href="#star" x="400" y="450" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 29 (continuação Avaliação) -->
+    <section class="page mobile-section" id="sec-34">
+      <div class="side-tag">Uso interno — Avaliação</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Avaliação</div></div>
+
+      <div class="h2">6) Qual das alternativas representa um fechamento corretamente conduzido?</div>
+      <ul class="list">
+        <li>“Se quiser pensar, posso ligar outro dia”</li>
+        <li>“O que o senhor acha?”</li>
+        <li>“Posso seguir com a contratação agora ou prefere agendar a instalação?”</li>
+        <li>“Vou deixar meu WhatsApp caso decida”</li>
+      </ul>
+
+      <div class="h2">7) Quando um cliente diz “vou pensar”, isso geralmente indica que:</div>
+      <ul class="list">
+        <li>Ele não tem interesse real</li>
+        <li>O vendedor falou demais</li>
+        <li>A decisão não foi bem conduzida</li>
+        <li>O preço é sempre o problema</li>
+      </ul>
+
+      <div class="h2">8) No uso do WhatsApp como ferramenta de vendas, o erro mais grave é:</div>
+      <ul class="list">
+        <li>Enviar mensagens curtas</li>
+        <li>Usar linguagem formal</li>
+        <li>Enviar tabelas sem contexto ou direcionamento</li>
+        <li>Solicitar confirmação do cliente</li>
+      </ul>
+
+      <div class="h2">9) Em relação às objeções, o vendedor profissional deve:</div>
+      <ul class="list">
+        <li>Evitá-las mudando de assunto</li>
+        <li>Encará-las como rejeição pessoal</li>
+        <li>Tratar objeções como parte natural do processo de venda</li>
+        <li>Encerrar a ligação rapidamente</li>
+      </ul>
+
+      <div class="h2">10) Qual comportamento mais contribui para resultados consistentes no call center?</div>
+      <ul class="list">
+        <li>Trabalhar apenas em horários de maior conversão</li>
+        <li>Escolher clientes mais receptivos</li>
+        <li>Manter rotina disciplinada e método constante</li>
+        <li>Depender de campanhas e promoções</li>
+      </ul>
+
+      <div class="h2">11) O que acontece quando o vendedor não conduz o fechamento no tempo correto?</div>
+      <ul class="list">
+        <li>O cliente decide sozinho</li>
+        <li>A venda amadurece melhor</li>
+        <li>O cliente esfria e posterga a decisão</li>
+        <li>A taxa de conversão aumenta</li>
+      </ul>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="430" width="170" height="170"/>
+        <use href="#star" x="260" y="520" width="110" height="110"/>
+        <use href="#star" x="410" y="450" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- Página 30 (final Avaliação) -->
+    <section class="page mobile-section" id="sec-35">
+      <div class="side-tag">Uso interno — Avaliação</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Avaliação</div></div>
+
+      <div class="h2">12) Dentro da política comercial, o maior impacto financeiro para o vendedor vem de:</div>
+      <ul class="list">
+        <li>Salário fixo</li>
+        <li>Categoria, comissões e campanhas</li>
+        <li>Horas extras</li>
+        <li>Tempo de empresa</li>
+      </ul>
+
+      <div class="h2">13) A assiduidade influencia diretamente:</div>
+      <ul class="list">
+        <li>Apenas o salário fixo</li>
+        <li>Apenas campanhas semanais</li>
+        <li>Apenas avaliações de desempenho</li>
+        <li>A elegibilidade para categorias e bônus</li>
+      </ul>
+
+      <div class="h2">14) Qual atitude demonstra mentalidade de vendedor de alta performance?</div>
+      <ul class="list">
+        <li>Ajustar o ritmo conforme o dia</li>
+        <li>Executar o método mesmo após objeções</li>
+        <li>Evitar ligações difíceis</li>
+        <li>Focar apenas em vendas rápidas</li>
+      </ul>
+
+      <div class="h2">15) Segundo o treinamento, vender bem significa:</div>
+      <ul class="list">
+        <li>Convencer o cliente a qualquer custo</li>
+        <li>Falar mais que o cliente</li>
+        <li>Oferecer sempre o plano mais caro</li>
+        <li>Conduzir decisões com clareza, valor e segurança</li>
+      </ul>
+
+      <div class="note">Este questionário não contém gabarito no material. Se precisar do gabarito separado para correção interna, solicite em mensagem à parte.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="450" width="170" height="170"/>
+        <use href="#star" x="260" y="540" width="110" height="110"/>
+        <use href="#star" x="400" y="470" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <!-- =================== PLANOS E POLÍTICA COMERCIAL — MATERIAL COMERCIAL (conteúdo integral) =================== -->
+
+    <section class="page mobile-section" id="sec-36">
+      <div class="side-tag">Conteúdo para uso interno</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Material comercial</div></div>
+
+      <div class="h1">Planos e ofertas — Claro (PF / PJ) + Rede GPON x HFC</div>
+      <div class="p">Conteúdo para uso interno (call center ativo). Estruturado para apresentação rápida e clara, com foco em conversão e entendimento de valor (benefícios + rede + diferenciais).</div>
+      <div class="pill">Pessoa Física Multi (Internet + Móvel)</div>
+      <div class="pill">Claro Box TV</div>
+      <div class="pill">Venda Base</div>
+      <div class="pill">MPlay</div>
+      <div class="pill">Pessoa Jurídica</div>
+      <div class="pill">GPON x HFC</div>
+
+      <div class="h2">Pessoa Física — Solo (Internet)</div>
+      <div class="h3">Planos Solo (PF)</div>
+
+      <div class="table-wrap"><table class="table">
+        <thead>
+          <tr>
+            <th>Plano</th>
+            <th>Inclui</th>
+            <th>Uso indicado</th>
+            <th>Preço</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>350 Mega</b></td>
+            <td>Inclui Globoplay.</td>
+            <td>Uso indicado: 1–2 pessoas Streaming + redes sociais</td>
+            <td>R$ 79,90</td>
+          </tr>
+          <tr>
+            <td><b>600 Mega</b></td>
+            <td>Inclui Globoplay.</td>
+            <td>Uso indicado: 2–4 pessoas Wi-Fi mais estável</td>
+            <td>R$ 99,90</td>
+          </tr>
+          <tr>
+            <td><b>750 Mega</b></td>
+            <td>Inclui Globoplay.</td>
+            <td>Casa com muitos aparelhos Streaming/TV em vários cômodos</td>
+            <td>R$ 129,90</td>
+          </tr>
+          <tr>
+            <td><b>1000 Mega</b></td>
+            <td>Inclui Globoplay + Ponto Ultra.</td>
+            <td>Alta demanda Performance e cobertura</td>
+            <td>R$ 199,90</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <div class="note"><b>Como apresentar (curto e forte):</b> “Pelo seu uso, a melhor opção é a que garante estabilidade e capacidade quando todo mundo conecta. Além disso, já vem com Globoplay incluso — fica mais custo-benefício.”</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="420" width="170" height="170"/>
+        <use href="#star" x="260" y="510" width="110" height="110"/>
+        <use href="#star" x="410" y="440" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <section class="page mobile-section" id="sec-37">
+      <div class="side-tag">Conteúdo para uso interno</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Material comercial</div></div>
+
+      <div class="h1">Pessoa Física — Multi (Internet + Móvel)</div>
+      <div class="h3">Combos Multi (PF)</div>
+
+      <div class="table-wrap"><table class="table">
+        <thead>
+          <tr>
+            <th>Combo</th>
+            <th>Benefícios</th>
+            <th>Perfil / Motivo</th>
+            <th>Preço</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>600 Mega + Controle 30GB</b></td>
+            <td>WhatsApp + Ligações ilimitadas<br/>Inclui Globoplay + ChatGPT.</td>
+            <td>Melhor custo-benefício<br/>Conveniência: tudo no combo</td>
+            <td>R$ 94,90</td>
+          </tr>
+          <tr>
+            <td><b>600 Mega + Pós 60GB</b></td>
+            <td>WhatsApp + Ligações ilimitadas<br/>Inclui Globoplay + ChatGPT.</td>
+            <td>Mais dados<br/>Perfil mais conectado</td>
+            <td>R$ 109,90</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <div class="h2">Estratégia de conversão (Multi)</div>
+      <ol class="list">
+        <li>Diagnostique uso do celular (“você usa mais Wi-Fi ou dados?”).</li>
+        <li>Mostre conveniência (“internet + móvel com benefícios inclusos”).</li>
+        <li>Feche com escolha guiada: “prefere 30GB ou 60GB?”.</li>
+      </ol>
+
+      <div class="note"><b>Atenção:</b> confirme sempre se o cliente é PF e valide a oferta correta antes de informar valores/benefícios.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="420" width="170" height="170"/>
+        <use href="#star" x="260" y="510" width="110" height="110"/>
+        <use href="#star" x="400" y="440" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <section class="page mobile-section" id="sec-38">
+      <div class="side-tag">Conteúdo para uso interno</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Material comercial</div></div>
+
+      <div class="h1">TV / Entretenimento</div>
+      <div class="h2">Claro Box TV (Alexa integrada + 120 canais + 6 streamings)</div>
+
+      <div class="table-wrap"><table class="table">
+        <thead>
+          <tr>
+            <th>Oferta</th>
+            <th>Descrição</th>
+            <th>Preço</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Claro Box TV (Solo)</b></td>
+            <td>Alexa integrada + 120 canais + 6 streamings inclusos com assinatura.</td>
+            <td>R$ 139,90</td>
+          </tr>
+          <tr>
+            <td><b>Claro Box TV (Cliente base)</b></td>
+            <td>Condição especial para cliente da base.</td>
+            <td>R$ 119,90</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <div class="p"><b>Netflix</b> · <b>HBO</b> · <b>Apple TV+</b> · <b>Globoplay</b> · <b>Disney+</b> · <b>Amazon Prime</b></div>
+
+      <div class="note"><b>Como vender (sem confusão):</b> “É uma TV completa: canais + streamings e ainda com Alexa integrada. Você centraliza tudo num só lugar.”</div>
+
+      <div class="h2">Lista de canais (colar aqui)</div>
+      <div class="p"><b>Fonte oficial:</b> lista baseada no <i>Sumário e Termos e Condições de Uso “CLARO TV+ (PAS nº 100, 115 e 116)”</i> (Anexo 1 — grade de canais para tecnologia cabo, versão 28/02/2025).</div>
+      
+      <details class="card" open>
+        <summary><b>1) Canais (geral)</b></summary>
+        <div class="p small muted">Inclui canais gerais + informativos listados no anexo.</div>
+        <ul class="list">
+        <li>TV Câmara</li>
+        <li>TV Brasil</li>
+        <li>TV Brasil 2</li>
+        <li>TV Justiça</li>
+        <li>Canal Legislativo</li>
+        <li>TV Escola</li>
+        <li>Canal Comunitário</li>
+        <li>TV Senado</li>
+        <li>Canal Universitário</li>
+        <li>RIT TV</li>
+        <li>TV Pai Eterno</li>
+        <li>Cultura</li>
+        <li>SBT</li>
+        <li>Globo</li>
+        <li>Record</li>
+        <li>Rede TV</li>
+        <li>Gazeta</li>
+        <li>Band</li>
+        <li>Mega TV</li>
+        <li>Rede 21</li>
+        <li>Loading</li>
+        <li>Rede Gospel</li>
+        <li>Polishop</li>
+        <li>CANAL DO CLIENTE</li>
+        <li>Futura</li>
+        <li>OFF</li>
+        <li>SporTV 3</li>
+        <li>SporTV 2</li>
+        <li>SporTV</li>
+        <li>GloboNews</li>
+        <li>GNT</li>
+        <li>Multishow</li>
+        <li>Viva</li>
+        <li>Modo Viagem</li>
+        <li>E!</li>
+        <li>TLC</li>
+        <li>Arte 1</li>
+        <li>Food Network</li>
+        <li>Discovery Home &amp; Health</li>
+        <li>Curta!</li>
+        <li>Fish TV</li>
+        <li>HGTV</li>
+        <li>WooHoo</li>
+        <li>ESPN</li>
+        <li>ESPN 2</li>
+        <li>ESPN 4</li>
+        <li>Fox Sports 2</li>
+        <li>Band Sports</li>
+        <li>CNN Brasil</li>
+        <li>Record News</li>
+        <li>Band News</li>
+        <li>Discovery Channel</li>
+        <li>Animal Planet</li>
+        <li>The History Channel</li>
+        <li>Discovery Turbo</li>
+        <li>Discovery Science</li>
+        <li>Globinho</li>
+        <li>Discovery Kids</li>
+        <li>Gloob</li>
+        <li>Nickelodeon</li>
+        <li>Cartoon Network</li>
+        <li>NICK Jr.</li>
+        <li>Cartoonito</li>
+        <li>TV Rá Tim Bum</li>
+        <li>Tooncast</li>
+        <li>Zoomoo</li>
+        <li>BIS</li>
+        <li>MTV</li>
+        <li>TV WA</li>
+        <li>Music Box Brazil</li>
+        <li>Universal TV</li>
+        <li>Warner Channel</li>
+        <li>Sony</li>
+        <li>AXN</li>
+        <li>TBS</li>
+        <li>Comedy Central</li>
+        <li>A&amp;E</li>
+        <li>ID</li>
+        <li>Syfy</li>
+        <li>Lifetime</li>
+        <li>AMC</li>
+        <li>Film&amp;Arts</li>
+        <li>Canal Brasil</li>
+        <li>TNT</li>
+        <li>Megapix</li>
+        <li>Space</li>
+        <li>Cinemax</li>
+        <li>Prime Box Brazil</li>
+        <li>Studio Universal</li>
+        <li>Paramount Network</li>
+        <li>TCM</li>
+        <li>Terra Viva</li>
+        <li>TV Novo Tempo</li>
+        <li>Canal Rural</li>
+        <li>SBN</li>
+        <li>Agro Mais</li>
+        <li>Canal do Boi</li>
+        <li>Rede Vida</li>
+        <li>TV Canção Nova</li>
+        <li>TV Aparecida</li>
+        <li>Boa Vontade TV</li>
+        <li>CGTN</li>
+        <li>CNN</li>
+        <li>Bloomberg TV</li>
+        <li>RAI International</li>
+        <li>TV5 Monde</li>
+        <li>TVE International</li>
+        <li>DW-TV</li>
+        <li>NHK World Premium</li>
+        <li>SIC International</li>
+        <li>France 24</li>
+        <li>Portal do Futebol</li>
+        <li>Canal de Vendas Net</li>
+        <li>TV Climatempo</li>
+        <li>Música</li>
+        <li>CANAL DO CLIENTE HD</li>
+        <li>Globo HD</li>
+        <li>Band HD</li>
+        <li>Rede TV HD</li>
+        <li>SBT HD</li>
+        <li>Cultura HD</li>
+        <li>Record HD</li>
+        <li>Gazeta HD</li>
+        <li>Mega TV HD</li>
+        <li>Loading HD</li>
+        <li>Rede Gospel HD</li>
+        <li>Polishop TV</li>
+        <li>Showtime TV</li>
+        <li>Like HD</li>
+        <li>TV Brasil HD</li>
+        <li>Claro Recomenda</li>
+      </ul>
+      </details>
+      
+      <details class="card">
+        <summary><b>2) Canais HD</b></summary>
+        <div class="p small muted">Canais listados com sufixo “HD” no anexo.</div>
+        <ul class="list">
+        <li>Futura HD</li>
+        <li>OFF HD</li>
+        <li>SporTV 3 HD</li>
+        <li>SporTV 2 HD</li>
+        <li>SporTV HD</li>
+        <li>GloboNews HD</li>
+        <li>GNT HD</li>
+        <li>Multishow HD</li>
+        <li>Viva HD</li>
+        <li>Modo Viagem HD</li>
+        <li>E! HD</li>
+        <li>Fashion TV HD</li>
+        <li>TLC HD</li>
+        <li>Arte 1 HD</li>
+        <li>Food Network HD</li>
+        <li>Discovery Home &amp; Health HD</li>
+        <li>Curta! HD</li>
+        <li>Travel Box Brasil HD</li>
+        <li>FISH TV HD</li>
+        <li>HGTV HD</li>
+        <li>Sabor &amp; Arte HD</li>
+        <li>Woohoo HD</li>
+        <li>ESPN Extra HD</li>
+        <li>ESPN HD</li>
+        <li>ESPN 2 HD</li>
+        <li>ESPN 3 HD</li>
+        <li>ESPN 4 HD</li>
+        <li>Fox Sports 2 HD</li>
+        <li>Band Sports HD</li>
+        <li>JP News HD</li>
+        <li>CNN Brasil HD</li>
+        <li>Band News HD</li>
+        <li>Discovery HD</li>
+        <li>Animal Planet HD</li>
+        <li>History HD</li>
+        <li>Discovery Turbo HD</li>
+        <li>Discovery Science HD</li>
+        <li>Discovery Theater HD</li>
+        <li>Discovery world HD</li>
+        <li>History 2 HD</li>
+        <li>Gloobinho HD</li>
+        <li>Discovery Kids HD</li>
+        <li>Gloob HD</li>
+        <li>Disney Channel HD</li>
+        <li>Nickelodeon HD</li>
+        <li>Cartoon Network HD</li>
+        <li>Nick Jr HD</li>
+        <li>Cartoonito HD</li>
+        <li>TV Rá Tim Bum HD</li>
+        <li>Zoomoo HD</li>
+        <li>BIS HD</li>
+        <li>MTV HD</li>
+        <li>Music Box Brazil HD</li>
+        <li>Trace Brazuca HD</li>
+        <li>MTV&#x27;S 00</li>
+        <li>MTV Live HD</li>
+        <li>Universal TV HD</li>
+        <li>Star Channel HD</li>
+        <li>Warner Channel HD</li>
+        <li>Sony HD</li>
+        <li>AXN HD</li>
+        <li>TNT Novelas HD</li>
+        <li>Comedy Central HD</li>
+        <li>A&amp;E HD</li>
+        <li>ID HD</li>
+        <li>Syfy HD</li>
+        <li>Lifetime HD</li>
+        <li>TNT Séries HD</li>
+        <li>Cinecanal HD</li>
+        <li>AMC HD</li>
+        <li>Eurochannel HD</li>
+        <li>Film&amp;Arts HD</li>
+        <li>Canal Brasil HD</li>
+        <li>TNT HD</li>
+        <li>Megapix HD</li>
+        <li>Space HD</li>
+        <li>Cinemax HD</li>
+        <li>Prime Box Brazil HD</li>
+        <li>Studio Universal HD</li>
+        <li>Paramount Network HD</li>
+        <li>TV Novo Tempo HD</li>
+        <li>Canal Rural HD</li>
+        <li>Agro Mais HD</li>
+        <li>TV Pai Eterno HD</li>
+        <li>Market HD</li>
+        <li>Rede Vida HD</li>
+        <li>TV Aparecida (espelho)</li>
+        <li>Canal do Boi HD</li>
+        <li>LBV (Espelho)</li>
+        <li>CNN International (Espelho)</li>
+        <li>Bloomberg TV (Espelho)</li>
+        <li>RAI International (Espelho)</li>
+        <li>France 24 HD</li>
+      </ul>
+      </details>
+      
+      <details class="card">
+        <summary><b>3) Áudios e rádios</b></summary>
+        <div class="p small muted">Canais de áudio e rádios listados no anexo.</div>
+        <ul class="list">
+        <li>Áudio Anos 2000</li>
+        <li>Áudio Anos 60</li>
+        <li>Áudio Anos 70</li>
+        <li>Áudio Anos 80</li>
+        <li>Áudio Anos 90</li>
+        <li>Áudio Black</li>
+        <li>Áudio Blues</li>
+        <li>Áudio Bossa Nova</li>
+        <li>Áudio Clássica</li>
+        <li>Áudio Disco</li>
+        <li>Áudio Eletrônica</li>
+        <li>Áudio Festa</li>
+        <li>Áudio Forró</li>
+        <li>Áudio Gospel</li>
+        <li>Áudio Jazz</li>
+        <li>Áudio Kids</li>
+        <li>Áudio Latino</li>
+        <li>Áudio Lounge</li>
+        <li>Áudio Metal</li>
+        <li>Áudio MPB</li>
+        <li>Áudio New Rock</li>
+        <li>Áudio Pagode</li>
+        <li>Áudio Pop Hits</li>
+        <li>Áudio Reggae</li>
+        <li>Áudio RFI</li>
+        <li>Áudio Rock Clássico</li>
+        <li>Áudio Românticas</li>
+        <li>Áudio Samba de Raiz</li>
+        <li>Áudio Sertanejo</li>
+        <li>Áudio Sertanejo Universitário</li>
+        <li>Áudio Teletema</li>
+        <li>Áudio Trilhas Sonoras</li>
+        <li>Rádio Band FM</li>
+        <li>Rádio Band News</li>
+        <li>Rádio Bandeirantes</li>
+        <li>Rádio CBN SP</li>
+        <li>Rádio Gaúcha</li>
+        <li>Rádio Globo AM SP</li>
+        <li>Rádio Globo RJ</li>
+        <li>Rádio Itatiaia FM</li>
+        <li>Rádio Nativa FM</li>
+      </ul>
+      </details>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="430" width="170" height="170"/>
+        <use href="#star" x="260" y="520" width="110" height="110"/>
+        <use href="#star" x="410" y="450" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <section class="page mobile-section" id="sec-39">
+      <div class="side-tag">Conteúdo para uso interno</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Material comercial</div></div>
+
+      <div class="h1">Venda base — MPlay (móvel)</div>
+
+      <div class="h3">Ofertas para cliente base (MPlay)</div>
+      <div class="p"><b>Claro Controle 30GB</b><br/>WhatsApp + Ligações ilimitadas.<br/>R$ 44,90</div>
+
+      <div class="p"><b>Entrada perfeita</b> — Upgrade natural</div>
+
+      <div class="p"><b>Claro Pós 60GB</b><br/>WhatsApp + Ligações ilimitadas.<br/>Mais dados Perfil premium<br/>R$ 59,90</div>
+
+      <div class="note"><b>Pitch de base (curto):</b> “Hoje você já tem WhatsApp e ligações ilimitadas, e ainda escolhe entre 30GB e 60GB. Prefere manter controle ou já ir no pós?”</div>
+
+      <div class="h2">Como escolher (rápido)</div>
+      <div class="h3">Recomendação por perfil</div>
+
+      <div class="table-wrap"><table class="table">
+        <thead>
+          <tr>
+            <th>Perfil do cliente</th>
+            <th>Oferta mais indicada</th>
+            <th>Motivo de conversão</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Usa muito Wi-Fi, quer economia</td>
+            <td>Controle 30GB</td>
+            <td>Custo-benefício + WhatsApp e ligações ilimitadas</td>
+          </tr>
+          <tr>
+            <td>Trabalha na rua, usa muito dado</td>
+            <td>Pós 60GB</td>
+            <td>Mais franquia para rotina intensa + estabilidade</td>
+          </tr>
+          <tr>
+            <td>Quer tudo no combo (casa + celular)</td>
+            <td>Multi 600 + 30GB/60GB</td>
+            <td>Maior valor percebido + benefícios inclusos</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="430" width="170" height="170"/>
+        <use href="#star" x="260" y="520" width="110" height="110"/>
+        <use href="#star" x="400" y="450" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <section class="page mobile-section" id="sec-40">
+      <div class="side-tag">Conteúdo para uso interno</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Material comercial</div></div>
+
+      <div class="h1">Pessoa Jurídica — Internet empresas</div>
+      <div class="h3">Ofertas PJ (Empresas)</div>
+
+      <div class="table-wrap"><table class="table">
+        <thead>
+          <tr>
+            <th>Plano</th>
+            <th>Benefícios</th>
+            <th>Preço</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>400 Mega</b></td>
+            <td>Inclui McAfee + Claro Vídeo.</td>
+            <td>R$ 79,90</td>
+          </tr>
+          <tr>
+            <td><b>600 Mega</b></td>
+            <td>Promo: R$ 59,90 por 3 meses, após R$ 99,90<br/>Inclui McAfee + Claro Vídeo.</td>
+            <td>Promo</td>
+          </tr>
+          <tr>
+            <td><b>800 Mega</b></td>
+            <td>Inclui McAfee + Claro Vídeo.</td>
+            <td>R$ 109,90</td>
+          </tr>
+          <tr>
+            <td><b>1000 Mega</b></td>
+            <td>Inclui McAfee + Claro Vídeo + Ponto Ultra.</td>
+            <td>R$ 199,90</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <div class="note"><b>Como vender PJ (gatilho certo):</b> “Empresa precisa de estabilidade e continuidade. Além da internet, já vai com proteção (McAfee) e conteúdo (Claro Vídeo).”</div>
+
+      <div class="h2">Diferenças PF x PJ (como explicar)</div>
+      <div class="p"><b>Objetivo:</b> PF foca em família/streaming; PJ foca em produtividade/continuidade do negócio.</div>
+      <div class="p"><b>Benefícios inclusos:</b> PJ destaca McAfee (proteção) e Claro Vídeo (conteúdo).</div>
+      <div class="p"><b>Argumento central:</b> “internet para não parar operação, sistemas, atendimento e vendas”.</div>
+      <div class="p"><b>Fechamento:</b> sempre conduza para escolha guiada com base no uso: “quantas máquinas conectadas?” / “tem atendimento online?”</div>
+      <div class="note"><b>Alerta operacional:</b> confirme CNPJ/linha PJ e condições específicas (promo 3 meses no 600) antes de formalizar.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="95" y="430" width="170" height="170"/>
+        <use href="#star" x="260" y="520" width="110" height="110"/>
+        <use href="#star" x="410" y="450" width="140" height="140"/>
+      </svg>
+    </section>
+
+    <section class="page mobile-section" id="sec-41">
+      <div class="side-tag">Conteúdo para uso interno</div>
+      <div class="brand"><div class="logo"><span>CLARO<br/>Multi</span></div><div class="tag">Material comercial</div></div>
+
+      <div class="h1">Tecnologia de rede</div>
+      <div class="h2">GPON x HFC — diferenças e características (explicação clara)</div>
+
+      <div class="table-wrap"><table class="table">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th>GPON (fibra até o cliente)</th>
+            <th>HFC (fibra + coaxial)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Estrutura</b></td>
+            <td>Fibra óptica chegando até o ponto do cliente (última milha em fibra).</td>
+            <td>Fibra até o bairro/região e trecho final em cabo coaxial.</td>
+          </tr>
+          <tr>
+            <td><b>Experiência do cliente</b></td>
+            <td>Tende a entregar alta estabilidade e bom desempenho para múltiplos dispositivos, especialmente em alta demanda.</td>
+            <td>Boa performance na maioria dos cenários, podendo variar conforme condições do trecho final e demanda local.</td>
+          </tr>
+          <tr>
+            <td><b>Indicada para</b></td>
+            <td>Casas com muitos aparelhos, streaming pesado, home office exigente, gamers e uso simultâneo intenso.</td>
+            <td>Uso residencial geral, streaming e navegação; atende bem grande parte dos perfis.</td>
+          </tr>
+          <tr>
+            <td><b>Como explicar (sem termo técnico)</b></td>
+            <td>“É fibra mais próxima de você, o que ajuda na estabilidade quando todo mundo conecta.”</td>
+            <td>“É uma rede híbrida, que também entrega boa experiência; o ideal é escolher o plano pelo seu uso.”</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <div class="note"><b>Frase pronta para o vendedor:</b> “Independentemente da tecnologia, eu vou te orientar pelo seu uso (quantas pessoas, quantos aparelhos, streaming e home office) para indicar o plano que realmente resolve e reduz travamento.”</div>
+
+      <div class="p"><b>Boas práticas:</b> não prometa “nunca cai” nem afirme superioridade absoluta. Foque em uso + estabilidade + capacidade. Se o cliente perguntar tecnologia, explique de forma simples e volte ao diagnóstico.</div>
+
+      <div class="note"><b>Checklist antes de fechar:</b> confirme se é PF ou PJ, valide valor e benefícios correspondentes, confirme endereço/viabilidade, e encerre com resumo + próximo passo (agendamento) para reduzir cancelamento.</div>
+
+      <div class="p small">Versão: bloco-comercial-planos | pronto para anexar ao treinamento.</div>
+
+      <svg class="stars" viewBox="0 0 700 600" aria-hidden="true">
+        <use href="#star" x="90" y="445" width="170" height="170"/>
+        <use href="#star" x="260" y="535" width="110" height="110"/>
+        <use href="#star" x="400" y="465" width="140" height="140"/>
+      </svg>
+    </section>
+
+  </div>
+
+
+<script>
+  (function(){
+    const btn = document.getElementById('navToggle');
+    const nav = document.getElementById('mobileNav');
+    if(btn && nav){
+      btn.addEventListener('click', ()=>{
+        nav.classList.toggle('open');
+      });
+      nav.addEventListener('click', (e)=>{
+        const a = e.target.closest('a');
+        if(a){ nav.classList.remove('open'); }
+      });
+    }
+
+    // Theme accordion
+    document.querySelectorAll('.theme-btn').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const wrap = b.closest('.theme');
+        if(!wrap) return;
+        wrap.classList.toggle('open');
+      });
+    });
+
+    // smooth scroll
+    document.documentElement.style.scrollBehavior = 'smooth';
+  })();
+</script>
+
+
+</body>
+</html>
